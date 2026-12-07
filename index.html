@@ -233,7 +233,7 @@
               <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Cantidad</label>
               <div class="flex items-center border border-sand rounded-2xl bg-white overflow-hidden">
                 <button type="button" id="btnQtyMinus" class="px-4 py-3 text-cocoa font-bold hover:bg-sand/50 transition">−</button>
-                <input type="number" id="calcQty" value="1" min="1" max="20" class="w-full text-center font-bold text-cocoa bg-transparent focus:outline-none" readonly />
+                <input type="number" id="calcQty" value="1" min="1" max="50" class="w-full text-center font-bold text-cocoa bg-transparent focus:outline-none" readonly />
                 <button type="button" id="btnQtyPlus" class="px-4 py-3 text-cocoa font-bold hover:bg-sand/50 transition">+</button>
               </div>
             </div>
@@ -466,7 +466,8 @@
               </div>
               <div>
                 <label class="block text-xs font-bold text-mocha mb-1">Precio Base ($ MXN) *</label>
-                <input type="number" id="prodBasePrice" required min="1" step="5" placeholder="320" class="w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-sm text-cocoa font-bold focus:outline-none focus:border-caramel" />
+                <!-- Precio base libre: admite cualquier número entero o con decimales -->
+                <input type="number" id="prodBasePrice" required min="0" step="any" inputmode="decimal" placeholder="Ej. 400" class="w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-sm text-cocoa font-bold focus:outline-none focus:border-caramel" />
               </div>
             </div>
 
@@ -514,7 +515,7 @@
               <div id="adminFillingsList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
               <div class="pt-2 border-t border-sand flex gap-2">
                 <input type="text" id="newFillingName" placeholder="Nuevo relleno..." class="w-full rounded-xl border border-sand bg-white px-3 py-2 text-xs" />
-                <input type="number" id="newFillingPrice" placeholder="$" class="w-20 rounded-xl border border-sand bg-white px-2.5 py-2 text-xs font-bold" />
+                <input type="number" min="0" step="any" id="newFillingPrice" placeholder="$" class="w-20 rounded-xl border border-sand bg-white px-2.5 py-2 text-xs font-bold" />
                 <button type="button" id="btnAddFilling" class="bg-cocoa text-white text-xs font-bold px-3 rounded-xl hover:bg-mocha">+</button>
               </div>
             </div>
@@ -524,7 +525,7 @@
               <div id="adminBreadsList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
               <div class="pt-2 border-t border-sand flex gap-2">
                 <input type="text" id="newBreadName" placeholder="Nuevo pan..." class="w-full rounded-xl border border-sand bg-white px-3 py-2 text-xs" />
-                <input type="number" id="newBreadPrice" placeholder="$" class="w-20 rounded-xl border border-sand bg-white px-2.5 py-2 text-xs font-bold" />
+                <input type="number" min="0" step="any" id="newBreadPrice" placeholder="$" class="w-20 rounded-xl border border-sand bg-white px-2.5 py-2 text-xs font-bold" />
                 <button type="button" id="btnAddBread" class="bg-cocoa text-white text-xs font-bold px-3 rounded-xl hover:bg-mocha">+</button>
               </div>
             </div>
@@ -685,7 +686,7 @@
     }
 
     function formatMXN(num) {
-      return '$' + Number(num).toLocaleString('es-MX');
+      return '$' + Number(num).toLocaleString('es-MX', { maximumFractionDigits: 2 });
     }
 
     function renderCatalog() {
@@ -891,18 +892,15 @@
 
       const canvas = document.createElement('canvas');
       const W = 760;
-      // Calculamos altura dinámica según cantidad de líneas
       const extraLinesCount = (clientName ? 1 : 0) + (dateVal ? 1 : 0) + (notes ? 2 : 0);
       const H = 640 + (data.lines.length * 46) + (extraLinesCount * 36);
       canvas.width = W;
       canvas.height = H;
       const ctx = canvas.getContext('2d');
 
-      // Fondo crema elegante
       ctx.fillStyle = '#FAF7F5';
       ctx.fillRect(0, 0, W, H);
 
-      // Marco interior blanco tipo tarjeta boutique
       const pad = 32;
       ctx.fillStyle = '#FFFFFF';
       ctx.beginPath();
@@ -912,7 +910,6 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Banda superior decorativa color chocolate
       ctx.fillStyle = '#3E2723';
       ctx.beginPath();
       ctx.roundRect(pad, pad, W - pad * 2, 16, [28, 28, 0, 0]);
@@ -920,7 +917,6 @@
 
       let y = pad + 56;
 
-      // Intentar dibujar logo.jpg si cargó correctamente
       const logoEl = document.getElementById('siteLogoImg');
       if (logoEl && logoEl.complete && logoEl.naturalWidth > 0 && logoEl.style.display !== 'none') {
         const logoH = 74;
@@ -929,7 +925,6 @@
         y += logoH + 14;
       }
 
-      // Título de la marca
       ctx.fillStyle = '#3E2723';
       ctx.font = 'bold 34px Georgia, serif';
       ctx.textAlign = 'center';
@@ -941,7 +936,6 @@
       ctx.fillText('COMPROBANTE DE COTIZACIÓN Y PEDIDO', W / 2, y);
       y += 34;
 
-      // Línea divisoria punteada
       ctx.strokeStyle = '#E6D8CE';
       ctx.setLineDash([6, 6]);
       ctx.beginPath();
@@ -951,7 +945,6 @@
       ctx.setLineDash([]);
       y += 32;
 
-      // Folio y fecha de emisión
       ctx.textAlign = 'left';
       ctx.fillStyle = '#5D4037';
       ctx.font = '600 15px sans-serif';
@@ -978,7 +971,6 @@
       }
 
       y += 10;
-      // Encabezado de tabla de desglose
       ctx.fillStyle = '#FAF7F5';
       ctx.beginPath();
       ctx.roundRect(pad + 36, y - 22, W - (pad + 36) * 2, 36, 10);
@@ -992,7 +984,6 @@
       ctx.fillText('IMPORTE', W - pad - 50, y);
       y += 36;
 
-      // Líneas del pedido
       data.lines.forEach(item => {
         ctx.textAlign = 'left';
         ctx.fillStyle = '#3E2723';
@@ -1029,7 +1020,6 @@
         y += 58;
       }
 
-      // Separador antes del total
       y += 10;
       ctx.strokeStyle = '#3E2723';
       ctx.lineWidth = 2;
@@ -1039,7 +1029,6 @@
       ctx.stroke();
       y += 44;
 
-      // Total grande
       ctx.textAlign = 'left';
       ctx.fillStyle = '#3E2723';
       ctx.font = 'bold 20px sans-serif';
@@ -1051,7 +1040,6 @@
       ctx.fillText(`${formatMXN(data.total)} MXN`, W - pad - 40, y);
       y += 46;
 
-      // Pie del ticket
       ctx.textAlign = 'center';
       ctx.fillStyle = '#5D4037';
       ctx.font = '600 14px sans-serif';
@@ -1064,10 +1052,7 @@
       lastGeneratedTicketDataUrl = canvas.toDataURL('image/png');
       document.getElementById('ticketPreviewImg').src = lastGeneratedTicketDataUrl;
 
-      // Descargar automáticamente el archivo PNG
       triggerTicketDownload();
-
-      // Mostrar el modal con la vista previa y el botón directo a WhatsApp
       document.getElementById('ticketModal').classList.remove('hidden');
     }
 
@@ -1087,7 +1072,6 @@
       document.getElementById('ticketModal').classList.add('hidden');
     });
 
-    // Abrir WhatsApp directamente con mensaje limpio pidiendo adjuntar el ticket
     document.getElementById('btnGoWhatsAppWithTicket').addEventListener('click', () => {
       const msg = `¡Hola Exquisita Repostería Casera! Aquí subo mi ticket de pedido (${lastGeneratedFolio}) para confirmar disponibilidad:`;
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
@@ -1187,7 +1171,7 @@
       const editId = document.getElementById('editProductId').value;
       const name = document.getElementById('prodName').value.trim();
       const category = document.getElementById('prodCategory').value;
-      const basePrice = parseFloat(document.getElementById('prodBasePrice').value) || 0;
+      const basePrice = Math.max(0, parseFloat(document.getElementById('prodBasePrice').value) || 0);
       const description = document.getElementById('prodDesc').value.trim();
       const customizable = document.getElementById('prodCustomizable').checked;
       const image = document.getElementById('prodImageUrl').value.trim() || document.getElementById('prodImagePreview').src;
@@ -1282,7 +1266,7 @@
           <span class="text-xs font-medium text-cocoa truncate flex-1">${f.name}</span>
           <div class="flex items-center gap-1">
             <span class="text-xs text-mocha">+$</span>
-            <input type="number" value="${f.extra}" onchange="updateModifierPrice('fillings', ${idx}, this.value)" class="w-16 rounded-lg border border-sand bg-cream px-2 py-1 text-xs font-bold text-right text-cocoa" />
+            <input type="number" min="0" step="any" value="${f.extra}" onchange="updateModifierPrice('fillings', ${idx}, this.value)" class="w-16 rounded-lg border border-sand bg-cream px-2 py-1 text-xs font-bold text-right text-cocoa" />
             <button type="button" onclick="removeModifier('fillings', ${idx})" class="text-red-500 hover:text-red-700 px-1 text-sm font-bold">&times;</button>
           </div>
         </div>
@@ -1293,7 +1277,7 @@
           <span class="text-xs font-medium text-cocoa truncate flex-1">${b.name}</span>
           <div class="flex items-center gap-1">
             <span class="text-xs text-mocha">+$</span>
-            <input type="number" value="${b.extra}" onchange="updateModifierPrice('breads', ${idx}, this.value)" class="w-16 rounded-lg border border-sand bg-cream px-2 py-1 text-xs font-bold text-right text-cocoa" />
+            <input type="number" min="0" step="any" value="${b.extra}" onchange="updateModifierPrice('breads', ${idx}, this.value)" class="w-16 rounded-lg border border-sand bg-cream px-2 py-1 text-xs font-bold text-right text-cocoa" />
             <button type="button" onclick="removeModifier('breads', ${idx})" class="text-red-500 hover:text-red-700 px-1 text-sm font-bold">&times;</button>
           </div>
         </div>
@@ -1304,7 +1288,7 @@
           <span class="text-xs font-medium text-cocoa truncate flex-1">${s.label}</span>
           <div class="flex items-center gap-1">
             <span class="text-xs text-mocha">+$</span>
-            <input type="number" value="${s.extra}" onchange="updateModifierPrice('sizes', ${idx}, this.value)" class="w-16 rounded-lg border border-sand bg-cream px-2 py-1 text-xs font-bold text-right text-cocoa" />
+            <input type="number" min="0" step="any" value="${s.extra}" onchange="updateModifierPrice('sizes', ${idx}, this.value)" class="w-16 rounded-lg border border-sand bg-cream px-2 py-1 text-xs font-bold text-right text-cocoa" />
           </div>
         </div>
       `).join('');
