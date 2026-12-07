@@ -115,67 +115,54 @@
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="pt-32 pb-12 md:pt-40 md:pb-24 px-4 sm:px-6 bg-white">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-8 md:gap-12 items-center">
-      <div class="md:col-span-7 space-y-5 sm:space-y-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream border border-sand text-[11px] sm:text-xs font-semibold text-mocha">
-          <span id="syncIndicatorDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Catálogo sincronizado en la nube"></span>
-          <span>Hecho en casa sobre pedido • WhatsApp: 228 603 2120</span>
-        </div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-cocoa leading-[1.08]">
-          El sabor artesanal de casa en cada <span class="italic text-carameldark font-semibold">rebanada.</span>
-        </h1>
-        <p class="text-sm sm:text-lg text-mocha/90 max-w-xl leading-relaxed">
-          Pasteles tres leches, pan de zanahoria, pays, cheesecakes y postres personalizados. Elige tu base, selecciona tu relleno favorito y genera tu ticket de pedido al instante.
-        </p>
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
-          <a href="#cotizador" class="bg-cocoa text-white font-semibold px-7 py-4 rounded-full hover:bg-mocha transition shadow-md flex items-center justify-center gap-2 text-center">
-            <span>Cotizar mi Pastel Ahora</span>
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-          </a>
-          <a href="#catalogo" class="bg-cream text-cocoa border border-sand font-semibold px-7 py-4 rounded-full hover:bg-sand transition text-center">
-            Ver Catálogo
-          </a>
-        </div>
-        <div class="pt-2 grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-mocha">
-          <div class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-carameldark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            <span>Ingredientes frescos</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-carameldark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            <span>Ticket visual descargable</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-carameldark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            <span>Directo por WhatsApp</span>
-          </div>
-        </div>
+  <!-- HERO SECTION LIMPIO (SIN IMAGEN REPETIDA) -->
+  <section class="pt-32 pb-12 md:pt-40 md:pb-16 px-4 sm:px-6 bg-white">
+    <div class="max-w-4xl mx-auto text-center space-y-5 sm:space-y-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream border border-sand text-[11px] sm:text-xs font-semibold text-mocha">
+        <span id="syncIndicatorDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Catálogo sincronizado en la nube"></span>
+        <span>Hecho en casa sobre pedido • WhatsApp: 228 603 2120</span>
       </div>
-
-      <div class="md:col-span-5 relative">
-        <div class="relative rounded-[2rem] overflow-hidden shadow-xl border-4 border-cream aspect-[4/4] sm:aspect-[4/5] bg-cream">
-          <img id="heroShowcaseImg" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="Pastel artesanal Exquisita Repostería Casera" class="w-full h-full object-cover" />
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-cocoa/90 via-cocoa/45 to-transparent p-5 sm:p-6 text-white">
-            <span class="text-[11px] uppercase tracking-widest text-blush font-semibold">Especialidad de la casa</span>
-            <p id="heroShowcaseTitle" class="font-display text-2xl font-bold mt-0.5">Pastel 3 Leches Personalizado</p>
-            <p class="text-xs text-white/85 mt-1">Con relleno a elegir: cajeta con nuez, fresas con crema, Milky Way y más.</p>
-          </div>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-cocoa leading-[1.08]">
+        El sabor artesanal de casa en cada <span class="italic text-carameldark font-semibold">rebanada.</span>
+      </h1>
+      <p class="text-sm sm:text-lg text-mocha/90 max-w-2xl mx-auto leading-relaxed">
+        Pasteles tres leches, pan de zanahoria, pays, cheesecakes y postres personalizados. Toca tu pastel favorito en el catálogo, elige tu relleno y genera tu ticket de pedido al instante.
+      </p>
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-1">
+        <a href="#catalogo" class="bg-cocoa text-white font-semibold px-8 py-4 rounded-full hover:bg-mocha transition shadow-md flex items-center justify-center gap-2 text-center">
+          <span>Elegir mi Pastel</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="#cotizador" class="bg-cream text-cocoa border border-sand font-semibold px-8 py-4 rounded-full hover:bg-sand transition text-center">
+          Ir al Cotizador
+        </a>
+      </div>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-mocha">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-carameldark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span>Ingredientes frescos</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-carameldark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span>Ticket visual descargable</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-carameldark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span>Directo por WhatsApp</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECCIÓN CATÁLOGO DINÁMICO -->
-  <section id="catalogo" class="py-14 md:py-24 px-4 sm:px-6 bg-cream/60 border-y border-sand">
+  <!-- SECCIÓN CATÁLOGO DINÁMICO (TODA LA TARJETA ES TOCABLE) -->
+  <section id="catalogo" class="py-12 md:py-20 px-4 sm:px-6 bg-cream/60 border-y border-sand">
     <div class="max-w-6xl mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-10">
         <div>
           <span class="text-xs uppercase tracking-[0.2em] text-carameldark font-bold">Nuestras Creaciones</span>
           <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa mt-1">Catálogo y Precios Base</h2>
           <p class="text-mocha text-sm sm:text-base mt-2 max-w-xl">
-            Toca cualquier pastel o postre para cargarlo en el cotizador y elegir su tamaño, tipo de pan y relleno.
+            Toca la imagen de cualquier pastel o el botón <strong>Personalizar</strong> para elegir su tamaño, tipo de pan y relleno.
           </p>
         </div>
 
@@ -853,13 +840,13 @@
         ? appData.products
         : appData.products.filter(p => p.category === activeCategory);
 
-      if (appData.products.length > 0) {
-        document.getElementById('heroShowcaseImg').src = appData.products[0].image;
-        document.getElementById('heroShowcaseTitle').textContent = appData.products[0].name;
-      }
-
       grid.innerHTML = filtered.map(prod => `
-        <article class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-md transition flex flex-col group">
+        <article
+          onclick="selectProductForQuote('${prod.id}')"
+          role="button"
+          tabindex="0"
+          class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-lg hover:border-caramel/50 active:scale-[0.99] transition flex flex-col group cursor-pointer"
+        >
           <div class="relative aspect-[4/3] overflow-hidden bg-sand/30">
             <img src="${prod.image}" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-cocoa text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
@@ -868,7 +855,7 @@
           </div>
           <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
             <div>
-              <h3 class="font-display text-2xl font-bold text-cocoa leading-tight">${prod.name}</h3>
+              <h3 class="font-display text-2xl font-bold text-cocoa group-hover:text-carameldark transition leading-tight">${prod.name}</h3>
               <p class="text-xs sm:text-sm text-mocha mt-2 leading-relaxed">${prod.description || ''}</p>
             </div>
             <div class="pt-4 border-t border-sand flex items-center justify-between gap-2">
@@ -876,7 +863,7 @@
                 <span class="text-[11px] uppercase tracking-wider text-mocha block">Precio base</span>
                 <span class="font-display text-2xl font-bold text-cocoa">${formatMXN(prod.basePrice)} <small class="text-xs font-sans font-normal text-mocha">MXN</small></span>
               </div>
-              <button onclick="selectProductForQuote('${prod.id}')" class="bg-cocoa hover:bg-mocha text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-full transition flex items-center gap-1.5 cursor-pointer shrink-0">
+              <button type="button" onclick="event.stopPropagation(); selectProductForQuote('${prod.id}')" class="bg-cocoa group-hover:bg-mocha text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-full transition flex items-center gap-1.5 cursor-pointer shrink-0">
                 <span>${prod.customizable ? 'Personalizar' : 'Cotizar'}</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
               </button>
@@ -1308,7 +1295,6 @@
       });
     });
 
-    // Cambiar PIN desde el panel de administrador
     document.getElementById('adminChangePinForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       const feedback = document.getElementById('pinChangeFeedback');
