@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Exquisita Repostería Casera | Pasteles y Postres Artesanales</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Cliente oficial de Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -56,7 +58,6 @@
       60% { transform: scale(1.05); }
       100% { transform: scale(1); }
     }
-    /* Evita zoom automático en iOS al tocar inputs/selects */
     @media screen and (max-width: 768px) {
       input, select, textarea {
         font-size: 16px !important;
@@ -73,7 +74,6 @@
   <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-sand">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 h-24 sm:h-28 flex items-center justify-between gap-2">
       <a href="#" class="flex items-center gap-2.5 sm:gap-4 group min-w-0">
-        <!-- Logotipo grande en la raíz de GitHub: logo.jpg -->
         <div class="bg-white flex items-center justify-center shrink-0">
           <img
             id="siteLogoImg"
@@ -120,7 +120,7 @@
     <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-8 md:gap-12 items-center">
       <div class="md:col-span-7 space-y-5 sm:space-y-6">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream border border-sand text-[11px] sm:text-xs font-semibold text-mocha">
-          <span class="w-2 h-2 rounded-full bg-caramel shrink-0"></span>
+          <span id="syncIndicatorDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Catálogo sincronizado en la nube"></span>
           <span>Hecho en casa sobre pedido • WhatsApp: 228 603 2120</span>
         </div>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-cocoa leading-[1.08]">
@@ -159,7 +159,7 @@
           <img id="heroShowcaseImg" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="Pastel artesanal Exquisita Repostería Casera" class="w-full h-full object-cover" />
           <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-cocoa/90 via-cocoa/45 to-transparent p-5 sm:p-6 text-white">
             <span class="text-[11px] uppercase tracking-widest text-blush font-semibold">Especialidad de la casa</span>
-            <p class="font-display text-2xl font-bold mt-0.5">Pastel 3 Leches Personalizado</p>
+            <p id="heroShowcaseTitle" class="font-display text-2xl font-bold mt-0.5">Pastel 3 Leches Personalizado</p>
             <p class="text-xs text-white/85 mt-1">Con relleno a elegir: cajeta con nuez, fresas con crema, Milky Way y más.</p>
           </div>
         </div>
@@ -179,7 +179,6 @@
           </p>
         </div>
 
-        <!-- Filtros por categoría adaptados a móvil sin desbordar -->
         <div id="categoryFilters" class="flex flex-wrap gap-2">
           <button data-cat="Todos" class="cat-btn active px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cocoa text-white transition">Todos</button>
           <button data-cat="Pasteles" class="cat-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-mocha border border-sand hover:bg-sand/50 transition">Pasteles</button>
@@ -206,7 +205,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-start">
-        <!-- Formulario de Configuración -->
         <div class="lg:col-span-7 bg-cream rounded-3xl p-5 sm:p-8 border border-sand shadow-sm space-y-6">
           <div>
             <label for="calcProduct" class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">1. Elige el producto base</label>
@@ -235,7 +233,6 @@
             </div>
           </div>
 
-          <!-- Cantidad y Fecha -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Cantidad</label>
@@ -251,7 +248,6 @@
             </div>
           </div>
 
-          <!-- Nombre cliente y Notas -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="calcClientName" class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Tu nombre (para el ticket)</label>
@@ -274,10 +270,8 @@
             <img id="summaryThumb" src="" alt="" class="w-14 h-14 rounded-2xl object-cover border border-white/20 bg-white shrink-0" />
           </div>
 
-          <!-- Desglose línea por línea -->
           <div id="priceBreakdown" class="py-5 space-y-3 text-sm border-b border-white/15"></div>
 
-          <!-- Total Dinámico -->
           <div class="py-5 flex items-baseline justify-between gap-2">
             <div>
               <span class="text-xs uppercase tracking-wider text-white/75 block">Total Estimado</span>
@@ -356,7 +350,7 @@
     </div>
   </footer>
 
-  <!-- BARRA FLOTANTE INFERIOR EN CELULAR (PRECIO EN VIVO + GENERAR TICKET) -->
+  <!-- BARRA FLOTANTE INFERIOR EN CELULAR -->
   <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-cocoa text-white px-4 py-3 border-t border-white/15 shadow-2xl flex items-center justify-between gap-3">
     <div class="min-w-0">
       <span class="text-[10px] uppercase tracking-wider text-white/75 block leading-none">Total estimado</span>
@@ -388,9 +382,7 @@
     <span class="text-sm">228 603 2120</span>
   </a>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL DE TICKET GENERADO EN IMAGEN + ENVÍO A WHATSAPP                 -->
-  <!-- ===================================================================== -->
+  <!-- MODAL DE TICKET GENERADO EN IMAGEN + ENVÍO A WHATSAPP -->
   <div id="ticketModal" class="fixed inset-0 z-50 hidden bg-cocoa/75 backdrop-blur-sm overflow-y-auto flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-7 border border-sand shadow-2xl space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-sand pb-3">
@@ -427,16 +419,14 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL DE ACCESO ADMINISTRADOR (PIN)                                   -->
-  <!-- ===================================================================== -->
+  <!-- MODAL DE ACCESO ADMINISTRADOR (PIN) -->
   <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-cocoa/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 border border-sand shadow-2xl space-y-5">
       <div class="flex items-center justify-between">
         <h3 class="font-display text-2xl font-bold text-cocoa">Modo Administrador</h3>
         <button id="btnCloseLogin" class="text-mocha hover:text-cocoa p-1 text-xl leading-none">&times;</button>
       </div>
-      <p class="text-sm text-mocha">Ingresa el PIN para subir fotos nuevas, editar precios base o modificar costos de rellenos.</p>
+      <p class="text-sm text-mocha">Ingresa el PIN para subir fotos nuevas, editar precios base o modificar costos de rellenos (se sincroniza en todos los celulares).</p>
       <div>
         <label class="block text-xs font-bold uppercase tracking-wider text-carameldark mb-1.5">PIN de acceso (Demo: 1234)</label>
         <input type="password" id="adminPinInput" maxlength="8" placeholder="••••" class="w-full rounded-2xl border border-sand bg-cream px-4 py-3 text-center text-xl tracking-[0.4em] font-bold text-cocoa focus:outline-none focus:border-caramel" />
@@ -446,20 +436,21 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- PANEL DE ADMINISTRADOR COMPLETO                                       -->
-  <!-- ===================================================================== -->
+  <!-- PANEL DE ADMINISTRADOR COMPLETO (SINCRONIZADO CON SUPABASE) -->
   <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-cocoa/70 backdrop-blur-sm overflow-y-auto">
     <div class="min-h-screen px-3 sm:px-6 py-4 sm:py-6 flex justify-center">
       <div class="bg-white rounded-3xl max-w-5xl w-full border border-sand shadow-2xl overflow-hidden flex flex-col">
         <div class="bg-cocoa text-white px-5 sm:px-6 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-[11px] uppercase tracking-widest text-caramel font-bold">Panel de Control</span>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] uppercase tracking-widest text-caramel font-bold">Panel en la Nube</span>
+              <span id="cloudSaveBadge" class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-semibold">Conectado</span>
+            </div>
             <h2 class="font-display text-2xl sm:text-3xl font-bold">Administrador de Catálogo</h2>
           </div>
           <div class="flex items-center gap-2">
             <button id="btnResetDemo" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-full transition" title="Restaurar datos originales">Restaurar</button>
-            <button id="btnCloseAdminPanel" class="bg-caramel hover:bg-carameldark text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">Guardar y Salir</button>
+            <button id="btnCloseAdminPanel" class="bg-caramel hover:bg-carameldark text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">Listo y Cerrar</button>
           </div>
         </div>
 
@@ -517,8 +508,8 @@
                 <input type="checkbox" id="prodCustomizable" checked class="rounded text-cocoa focus:ring-caramel" />
                 <span>Permitir elegir tamaño, pan y relleno en el cotizador</span>
               </label>
-              <button type="submit" class="bg-cocoa text-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-mocha transition shadow-sm">
-                Guardar Producto
+              <button type="submit" id="btnSaveProduct" class="bg-cocoa text-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-mocha transition shadow-sm">
+                Guardar y Publicar en Vivo
               </button>
             </div>
           </form>
@@ -531,7 +522,7 @@
 
         <div id="tabModifiers" class="p-4 sm:p-6 hidden space-y-8">
           <p class="text-sm text-mocha bg-cream p-4 rounded-2xl border border-sand">
-            Aquí defines cuánto dinero extra se suma automáticamente al <strong>precio base</strong> cuando el cliente elige un tipo de pan, un relleno premium o un tamaño más grande.
+            Los cambios en rellenos, panes y tamaños se guardan en la nube al instante y actualizan el precio en todos los celulares.
           </p>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -566,12 +557,18 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- LÓGICA DE DATOS, GENERADOR DE TICKET EN IMAGEN Y ADMINISTRADOR        -->
+  <!-- LÓGICA DE SINCRONIZACIÓN EN VIVO CON SUPABASE + TICKET PNG            -->
   <!-- ===================================================================== -->
   <script>
+    // Conexión directa a tu proyecto Supabase (tabla: public.exquisita_store)
+    const SUPABASE_URL = 'https://kqgtyzsxwrkomdtuktkk.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_on1rkqvAIhSQonTODdk5fA_qTpEo_8H';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const STORE_ROW_ID = 'catalogo_principal';
     const WHATSAPP_NUMBER = '5212286032120';
     const ADMIN_PIN = '1234';
-    const STORAGE_KEY = 'exquisita_reposteria_data_v1';
+    const LOCAL_CACHE_KEY = 'exquisita_reposteria_cache_v2';
 
     const DEFAULT_DATA = {
       products: [
@@ -688,25 +685,116 @@
       ]
     };
 
-    let appData = loadAppData();
+    let appData = loadInitialLocalCache();
     let activeCategory = 'Todos';
     let selectedSizeId = appData.sizes[0].id;
     let lastGeneratedTicketDataUrl = '';
     let lastGeneratedFolio = '';
 
-    function loadAppData() {
+    function loadInitialLocalCache() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
-      } catch (e) { console.warn('Error leyendo localStorage', e); }
+        const cached = localStorage.getItem(LOCAL_CACHE_KEY);
+        if (cached) return JSON.parse(cached);
+      } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
 
-    function saveAppData() {
+    function updateLocalCache(dataObj) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      } catch (e) {
-        alert('La imagen es muy pesada para guardarse en memoria local. Intenta con una foto más ligera.');
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(dataObj));
+      } catch (e) {}
+    }
+
+    function setCloudStatus(text, isSaving = false) {
+      const badge = document.getElementById('cloudSaveBadge');
+      if (!badge) return;
+      badge.textContent = text;
+      badge.className = isSaving
+        ? 'text-[10px] bg-amber-500/25 text-amber-200 px-2 py-0.5 rounded-full font-semibold'
+        : 'text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-semibold';
+    }
+
+    // Guardar cambios en Supabase para que todos los teléfonos los vean al instante
+    async function saveAppDataToCloud() {
+      updateLocalCache(appData);
+      setCloudStatus('Guardando en nube...', true);
+
+      try {
+        const { error } = await supabaseClient
+          .from('exquisita_store')
+          .upsert({
+            id: STORE_ROW_ID,
+            data: appData,
+            updated_at: new Date().toISOString()
+          });
+
+        if (error) {
+          console.error('Error guardando en Supabase:', error);
+          setCloudStatus('Error al sincronizar', true);
+          alert('No se pudo guardar en la nube: ' + error.message);
+        } else {
+          setCloudStatus('Sincronizado en vivo ✓', false);
+        }
+      } catch (err) {
+        console.error(err);
+        setCloudStatus('Sin conexión', true);
+      }
+    }
+
+    // Cargar datos desde Supabase al abrir la página (en celular o PC)
+    async function initCloudSync() {
+      try {
+        const { data, error } = await supabaseClient
+          .from('exquisita_store')
+          .select('data')
+          .eq('id', STORE_ROW_ID)
+          .maybeSingle();
+
+        if (error) {
+          console.warn('Error leyendo Supabase:', error);
+          return;
+        }
+
+        if (data && data.data) {
+          appData = data.data;
+          updateLocalCache(appData);
+          refreshAllViews();
+        } else {
+          // Si es la primera vez que se conecta, sembramos los datos iniciales en Supabase
+          await saveAppDataToCloud();
+        }
+
+        // Escuchar cambios en TIEMPO REAL (Realtime) sin tener que recargar la página
+        supabaseClient
+          .channel('exquisita_live_updates')
+          .on(
+            'postgres_changes',
+            {
+              event: '*',
+              schema: 'public',
+              table: 'exquisita_store',
+              filter: `id=eq.${STORE_ROW_ID}`
+            },
+            (payload) => {
+              if (payload.new && payload.new.data) {
+                appData = payload.new.data;
+                updateLocalCache(appData);
+                refreshAllViews();
+              }
+            }
+          )
+          .subscribe();
+      } catch (err) {
+        console.warn('Fallo en initCloudSync:', err);
+      }
+    }
+
+    function refreshAllViews() {
+      renderCatalog();
+      populateCalculatorOptions();
+      if (!document.getElementById('adminPanelModal').classList.contains('hidden')) {
+        renderAdminProducts();
+        renderAdminModifiers();
       }
     }
 
@@ -722,6 +810,7 @@
 
       if (appData.products.length > 0) {
         document.getElementById('heroShowcaseImg').src = appData.products[0].image;
+        document.getElementById('heroShowcaseTitle').textContent = appData.products[0].name;
       }
 
       grid.innerHTML = filtered.map(prod => `
@@ -786,19 +875,25 @@
       }).join('');
 
       const breadSelect = document.getElementById('calcBread');
+      const prevBread = breadSelect.value;
       breadSelect.innerHTML = appData.breads.map(b =>
         `<option value="${b.id}">${b.name} ${b.extra > 0 ? '(+' + formatMXN(b.extra) + ')' : '(Incluido)'}</option>`
       ).join('');
+      if (prevBread && appData.breads.some(b => b.id === prevBread)) breadSelect.value = prevBread;
 
       const fillingSelect = document.getElementById('calcFilling');
+      const prevFilling = fillingSelect.value;
       fillingSelect.innerHTML = appData.fillings.map(f =>
         `<option value="${f.id}">${f.name} ${f.extra > 0 ? '(+' + formatMXN(f.extra) + ')' : '(Incluido)'}</option>`
       ).join('');
+      if (prevFilling && appData.fillings.some(f => f.id === prevFilling)) fillingSelect.value = prevFilling;
 
       const decorSelect = document.getElementById('calcDecor');
+      const prevDecor = decorSelect.value;
       decorSelect.innerHTML = appData.decors.map(d =>
         `<option value="${d.id}">${d.label} ${d.extra > 0 ? '(+' + formatMXN(d.extra) + ')' : ''}</option>`
       ).join('');
+      if (prevDecor && appData.decors.some(d => d.id === prevDecor)) decorSelect.value = prevDecor;
 
       handleProductChange();
     }
@@ -890,7 +985,7 @@
     }
 
     // =========================================================================
-    // GENERADOR DE TICKET EN IMAGEN PNG (CANVAS ESTILO BOUTIQUE)
+    // GENERADOR DE TICKET EN IMAGEN PNG
     // =========================================================================
     function wrapCanvasText(ctx, text, maxWidth) {
       const words = text.split(' ');
@@ -946,7 +1041,6 @@
 
       let y = pad + 56;
 
-      // Logo más grande dentro del ticket
       const logoEl = document.getElementById('siteLogoImg');
       if (logoEl && logoEl.complete && logoEl.naturalWidth > 0 && logoEl.style.display !== 'none') {
         const logoH = 110;
@@ -1109,7 +1203,7 @@
     });
 
     // =========================================================================
-    // MODO ADMINISTRADOR
+    // MODO ADMINISTRADOR (SINCRONIZADO CON SUPABASE)
     // =========================================================================
     const loginModal = document.getElementById('adminLoginModal');
     const adminModal = document.getElementById('adminPanelModal');
@@ -1148,8 +1242,7 @@
 
     document.getElementById('btnCloseAdminPanel').addEventListener('click', () => {
       adminModal.classList.add('hidden');
-      renderCatalog();
-      populateCalculatorOptions();
+      refreshAllViews();
     });
 
     document.querySelectorAll('.admin-tab').forEach(btn => {
@@ -1167,6 +1260,7 @@
       });
     });
 
+    // Compresión ligera para guardar fotos rápidas en Supabase JSONB
     document.getElementById('prodImageFile').addEventListener('change', function (e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -1175,13 +1269,13 @@
         const img = new Image();
         img.onload = function () {
           const canvas = document.createElement('canvas');
-          const maxW = 700;
+          const maxW = 600;
           const scale = Math.min(1, maxW / img.width);
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
           document.getElementById('prodImagePreview').src = compressedDataUrl;
           document.getElementById('prodImageUrl').value = compressedDataUrl;
         };
@@ -1196,8 +1290,12 @@
       }
     });
 
-    document.getElementById('adminProductForm').addEventListener('submit', function (e) {
+    document.getElementById('adminProductForm').addEventListener('submit', async function (e) {
       e.preventDefault();
+      const saveBtn = document.getElementById('btnSaveProduct');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Publicando en nube...';
+
       const editId = document.getElementById('editProductId').value;
       const name = document.getElementById('prodName').value.trim();
       const category = document.getElementById('prodCategory').value;
@@ -1223,11 +1321,12 @@
         });
       }
 
-      saveAppData();
+      await saveAppDataToCloud();
       resetProductForm();
-      renderAdminProducts();
-      renderCatalog();
-      populateCalculatorOptions();
+      refreshAllViews();
+
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Guardar y Publicar en Vivo';
     });
 
     function editProduct(id) {
@@ -1247,17 +1346,15 @@
       document.getElementById('adminProductForm').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function deleteProduct(id) {
+    async function deleteProduct(id) {
       if (appData.products.length <= 1) {
         alert('Debe quedar al menos un producto en el catálogo.');
         return;
       }
-      if (!confirm('¿Eliminar este producto del catálogo?')) return;
+      if (!confirm('¿Eliminar este producto del catálogo en todos los dispositivos?')) return;
       appData.products = appData.products.filter(p => p.id !== id);
-      saveAppData();
-      renderAdminProducts();
-      renderCatalog();
-      populateCalculatorOptions();
+      await saveAppDataToCloud();
+      refreshAllViews();
     }
 
     function resetProductForm() {
@@ -1324,52 +1421,49 @@
       `).join('');
     }
 
-    function updateModifierPrice(type, index, newVal) {
+    async function updateModifierPrice(type, index, newVal) {
       appData[type][index].extra = Math.max(0, parseFloat(newVal) || 0);
-      saveAppData();
+      await saveAppDataToCloud();
       populateCalculatorOptions();
     }
 
-    function removeModifier(type, index) {
+    async function removeModifier(type, index) {
       if (appData[type].length <= 1) return;
       appData[type].splice(index, 1);
-      saveAppData();
+      await saveAppDataToCloud();
       renderAdminModifiers();
       populateCalculatorOptions();
     }
 
-    document.getElementById('btnAddFilling').addEventListener('click', () => {
+    document.getElementById('btnAddFilling').addEventListener('click', async () => {
       const name = document.getElementById('newFillingName').value.trim();
       const extra = Math.max(0, parseFloat(document.getElementById('newFillingPrice').value) || 0);
       if (!name) return;
       appData.fillings.push({ id: 'f_' + Date.now(), name, extra });
       document.getElementById('newFillingName').value = '';
       document.getElementById('newFillingPrice').value = '';
-      saveAppData();
+      await saveAppDataToCloud();
       renderAdminModifiers();
       populateCalculatorOptions();
     });
 
-    document.getElementById('btnAddBread').addEventListener('click', () => {
+    document.getElementById('btnAddBread').addEventListener('click', async () => {
       const name = document.getElementById('newBreadName').value.trim();
       const extra = Math.max(0, parseFloat(document.getElementById('newBreadPrice').value) || 0);
       if (!name) return;
       appData.breads.push({ id: 'b_' + Date.now(), name, extra });
       document.getElementById('newBreadName').value = '';
       document.getElementById('newBreadPrice').value = '';
-      saveAppData();
+      await saveAppDataToCloud();
       renderAdminModifiers();
       populateCalculatorOptions();
     });
 
-    document.getElementById('btnResetDemo').addEventListener('click', () => {
-      if (!confirm('¿Restaurar los productos y precios originales?')) return;
-      localStorage.removeItem(STORAGE_KEY);
+    document.getElementById('btnResetDemo').addEventListener('click', async () => {
+      if (!confirm('¿Restaurar los productos y precios originales en la nube?')) return;
       appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      renderAdminProducts();
-      renderAdminModifiers();
-      renderCatalog();
-      populateCalculatorOptions();
+      await saveAppDataToCloud();
+      refreshAllViews();
     });
 
     document.querySelectorAll('.cat-btn').forEach(btn => {
@@ -1408,8 +1502,9 @@
     tomorrow.setDate(tomorrow.getDate() + 2);
     document.getElementById('calcDate').min = tomorrow.toISOString().split('T')[0];
 
-    renderCatalog();
-    populateCalculatorOptions();
+    // Pintar caché inicial de inmediato y conectar con Supabase en tiempo real
+    refreshAllViews();
+    initCloudSync();
   </script>
 </body>
 </html>
