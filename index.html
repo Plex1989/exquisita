@@ -419,18 +419,18 @@
     </div>
   </div>
 
-  <!-- MODAL DE ACCESO ADMINISTRADOR (PIN) -->
+  <!-- MODAL DE ACCESO ADMINISTRADOR (SIN PISTAS DEL PIN) -->
   <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-cocoa/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 border border-sand shadow-2xl space-y-5">
       <div class="flex items-center justify-between">
         <h3 class="font-display text-2xl font-bold text-cocoa">Modo Administrador</h3>
         <button id="btnCloseLogin" class="text-mocha hover:text-cocoa p-1 text-xl leading-none">&times;</button>
       </div>
-      <p class="text-sm text-mocha">Ingresa el PIN para subir fotos nuevas, editar precios base o modificar costos de rellenos (se sincroniza en todos los celulares).</p>
+      <p class="text-sm text-mocha">Ingresa tu clave de acceso para administrar el catálogo, precios y configuración.</p>
       <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-carameldark mb-1.5">PIN de acceso (Demo: 1234)</label>
-        <input type="password" id="adminPinInput" maxlength="8" placeholder="••••" class="w-full rounded-2xl border border-sand bg-cream px-4 py-3 text-center text-xl tracking-[0.4em] font-bold text-cocoa focus:outline-none focus:border-caramel" />
-        <p id="adminPinError" class="text-xs text-red-600 font-semibold mt-1.5 hidden">PIN incorrecto. Intenta con 1234.</p>
+        <label for="adminPinInput" class="block text-xs font-bold uppercase tracking-wider text-carameldark mb-1.5">PIN de acceso</label>
+        <input type="password" id="adminPinInput" maxlength="12" placeholder="••••" autocomplete="off" class="w-full rounded-2xl border border-sand bg-cream px-4 py-3 text-center text-xl tracking-[0.4em] font-bold text-cocoa focus:outline-none focus:border-caramel" />
+        <p id="adminPinError" class="text-xs text-red-600 font-semibold mt-1.5 hidden">PIN incorrecto. Verifica e intenta de nuevo.</p>
       </div>
       <button id="btnConfirmPin" class="w-full bg-cocoa text-white font-semibold py-3.5 rounded-2xl hover:bg-mocha transition">Entrar al Panel</button>
     </div>
@@ -457,8 +457,10 @@
         <div class="bg-cream border-b border-sand px-4 sm:px-6 flex gap-4 sm:gap-6 text-xs sm:text-sm font-semibold overflow-x-auto">
           <button data-tab="tabProducts" class="admin-tab py-3.5 border-b-2 border-cocoa text-cocoa whitespace-nowrap">1. Pasteles y Fotos (Precios Base)</button>
           <button data-tab="tabModifiers" class="admin-tab py-3.5 border-b-2 border-transparent text-mocha hover:text-cocoa whitespace-nowrap">2. Rellenos, Pan y Tamaños</button>
+          <button data-tab="tabSecurity" class="admin-tab py-3.5 border-b-2 border-transparent text-mocha hover:text-cocoa whitespace-nowrap">3. Seguridad (Cambiar PIN)</button>
         </div>
 
+        <!-- TAB 1: PRODUCTOS Y FOTOS -->
         <div id="tabProducts" class="p-4 sm:p-6 space-y-8">
           <form id="adminProductForm" class="bg-cream p-4 sm:p-6 rounded-2xl border border-sand space-y-4">
             <div class="flex items-center justify-between">
@@ -520,6 +522,7 @@
           </div>
         </div>
 
+        <!-- TAB 2: RELLENOS, PAN Y TAMAÑOS -->
         <div id="tabModifiers" class="p-4 sm:p-6 hidden space-y-8">
           <p class="text-sm text-mocha bg-cream p-4 rounded-2xl border border-sand">
             Los cambios en rellenos, panes y tamaños se guardan en la nube al instante y actualizan el precio en todos los celulares.
@@ -552,6 +555,39 @@
             </div>
           </div>
         </div>
+
+        <!-- TAB 3: CAMBIAR PIN DE ACCESO -->
+        <div id="tabSecurity" class="p-4 sm:p-6 hidden">
+          <div class="max-w-md mx-auto bg-cream p-6 rounded-2xl border border-sand space-y-5">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-cocoa">Cambiar PIN de Administrador</h3>
+              <p class="text-xs sm:text-sm text-mocha mt-1">
+                Tu nuevo PIN se guardará en la nube para que puedas entrar con la misma clave desde tu computadora o celular.
+              </p>
+            </div>
+
+            <form id="adminChangePinForm" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-mocha mb-1">PIN actual *</label>
+                <input type="password" id="currentPinInput" required maxlength="12" placeholder="••••" class="w-full rounded-xl border border-sand bg-white px-4 py-3 text-cocoa font-bold tracking-widest focus:outline-none focus:border-caramel" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-mocha mb-1">Nuevo PIN (mínimo 4 caracteres) *</label>
+                <input type="password" id="newPinInput" required minlength="4" maxlength="12" placeholder="••••" class="w-full rounded-xl border border-sand bg-white px-4 py-3 text-cocoa font-bold tracking-widest focus:outline-none focus:border-caramel" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-mocha mb-1">Confirmar nuevo PIN *</label>
+                <input type="password" id="confirmNewPinInput" required minlength="4" maxlength="12" placeholder="••••" class="w-full rounded-xl border border-sand bg-white px-4 py-3 text-cocoa font-bold tracking-widest focus:outline-none focus:border-caramel" />
+              </div>
+
+              <p id="pinChangeFeedback" class="text-xs font-semibold hidden"></p>
+
+              <button type="submit" id="btnSaveNewPin" class="w-full bg-cocoa text-white text-sm font-semibold py-3.5 rounded-full hover:bg-mocha transition shadow-sm">
+                Actualizar PIN de Acceso
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -560,17 +596,17 @@
   <!-- LÓGICA DE SINCRONIZACIÓN EN VIVO CON SUPABASE + TICKET PNG            -->
   <!-- ===================================================================== -->
   <script>
-    // Conexión directa a tu proyecto Supabase (tabla: public.exquisita_store)
     const SUPABASE_URL = 'https://kqgtyzsxwrkomdtuktkk.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_on1rkqvAIhSQonTODdk5fA_qTpEo_8H';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const STORE_ROW_ID = 'catalogo_principal';
     const WHATSAPP_NUMBER = '5212286032120';
-    const ADMIN_PIN = '1234';
+    const DEFAULT_INITIAL_PIN = '1234';
     const LOCAL_CACHE_KEY = 'exquisita_reposteria_cache_v2';
 
     const DEFAULT_DATA = {
+      adminPin: DEFAULT_INITIAL_PIN,
       products: [
         {
           id: 'p1',
@@ -694,7 +730,11 @@
     function loadInitialLocalCache() {
       try {
         const cached = localStorage.getItem(LOCAL_CACHE_KEY);
-        if (cached) return JSON.parse(cached);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (!parsed.adminPin) parsed.adminPin = DEFAULT_INITIAL_PIN;
+          return parsed;
+        }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
@@ -703,6 +743,10 @@
       try {
         localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(dataObj));
       } catch (e) {}
+    }
+
+    function getActiveAdminPin() {
+      return appData.adminPin || DEFAULT_INITIAL_PIN;
     }
 
     function setCloudStatus(text, isSaving = false) {
@@ -714,7 +758,6 @@
         : 'text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-semibold';
     }
 
-    // Guardar cambios en Supabase para que todos los teléfonos los vean al instante
     async function saveAppDataToCloud() {
       updateLocalCache(appData);
       setCloudStatus('Guardando en nube...', true);
@@ -732,16 +775,18 @@
           console.error('Error guardando en Supabase:', error);
           setCloudStatus('Error al sincronizar', true);
           alert('No se pudo guardar en la nube: ' + error.message);
+          return false;
         } else {
           setCloudStatus('Sincronizado en vivo ✓', false);
+          return true;
         }
       } catch (err) {
         console.error(err);
         setCloudStatus('Sin conexión', true);
+        return false;
       }
     }
 
-    // Cargar datos desde Supabase al abrir la página (en celular o PC)
     async function initCloudSync() {
       try {
         const { data, error } = await supabaseClient
@@ -757,14 +802,13 @@
 
         if (data && data.data) {
           appData = data.data;
+          if (!appData.adminPin) appData.adminPin = DEFAULT_INITIAL_PIN;
           updateLocalCache(appData);
           refreshAllViews();
         } else {
-          // Si es la primera vez que se conecta, sembramos los datos iniciales en Supabase
           await saveAppDataToCloud();
         }
 
-        // Escuchar cambios en TIEMPO REAL (Realtime) sin tener que recargar la página
         supabaseClient
           .channel('exquisita_live_updates')
           .on(
@@ -778,6 +822,7 @@
             (payload) => {
               if (payload.new && payload.new.data) {
                 appData = payload.new.data;
+                if (!appData.adminPin) appData.adminPin = DEFAULT_INITIAL_PIN;
                 updateLocalCache(appData);
                 refreshAllViews();
               }
@@ -1203,7 +1248,7 @@
     });
 
     // =========================================================================
-    // MODO ADMINISTRADOR (SINCRONIZADO CON SUPABASE)
+    // MODO ADMINISTRADOR Y CAMBIO DE PIN EN LA NUBE
     // =========================================================================
     const loginModal = document.getElementById('adminLoginModal');
     const adminModal = document.getElementById('adminPanelModal');
@@ -1226,7 +1271,7 @@
 
     function verifyPin() {
       const val = document.getElementById('adminPinInput').value.trim();
-      if (val === ADMIN_PIN) {
+      if (val === getActiveAdminPin()) {
         loginModal.classList.add('hidden');
         openAdminPanel();
       } else {
@@ -1237,6 +1282,8 @@
     function openAdminPanel() {
       renderAdminProducts();
       renderAdminModifiers();
+      document.getElementById('adminChangePinForm').reset();
+      document.getElementById('pinChangeFeedback').classList.add('hidden');
       adminModal.classList.remove('hidden');
     }
 
@@ -1256,11 +1303,59 @@
 
         document.getElementById('tabProducts').classList.add('hidden');
         document.getElementById('tabModifiers').classList.add('hidden');
+        document.getElementById('tabSecurity').classList.add('hidden');
         document.getElementById(btn.dataset.tab).classList.remove('hidden');
       });
     });
 
-    // Compresión ligera para guardar fotos rápidas en Supabase JSONB
+    // Cambiar PIN desde el panel de administrador
+    document.getElementById('adminChangePinForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const feedback = document.getElementById('pinChangeFeedback');
+      const currentVal = document.getElementById('currentPinInput').value.trim();
+      const newVal = document.getElementById('newPinInput').value.trim();
+      const confirmVal = document.getElementById('confirmNewPinInput').value.trim();
+
+      feedback.classList.remove('hidden', 'text-red-600', 'text-emerald-700');
+
+      if (currentVal !== getActiveAdminPin()) {
+        feedback.textContent = 'El PIN actual no coincide.';
+        feedback.classList.add('text-red-600');
+        return;
+      }
+
+      if (newVal.length < 4) {
+        feedback.textContent = 'El nuevo PIN debe tener al menos 4 caracteres.';
+        feedback.classList.add('text-red-600');
+        return;
+      }
+
+      if (newVal !== confirmVal) {
+        feedback.textContent = 'La confirmación del nuevo PIN no coincide.';
+        feedback.classList.add('text-red-600');
+        return;
+      }
+
+      const btnSave = document.getElementById('btnSaveNewPin');
+      btnSave.disabled = true;
+      btnSave.textContent = 'Actualizando PIN...';
+
+      appData.adminPin = newVal;
+      const ok = await saveAppDataToCloud();
+
+      btnSave.disabled = false;
+      btnSave.textContent = 'Actualizar PIN de Acceso';
+
+      if (ok) {
+        this.reset();
+        feedback.textContent = '¡PIN actualizado correctamente en todos los dispositivos!';
+        feedback.classList.add('text-emerald-700');
+      } else {
+        feedback.textContent = 'Error al guardar el PIN en la nube. Intenta de nuevo.';
+        feedback.classList.add('text-red-600');
+      }
+    });
+
     document.getElementById('prodImageFile').addEventListener('change', function (e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -1461,7 +1556,9 @@
 
     document.getElementById('btnResetDemo').addEventListener('click', async () => {
       if (!confirm('¿Restaurar los productos y precios originales en la nube?')) return;
+      const keepPin = getActiveAdminPin();
       appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      appData.adminPin = keepPin;
       await saveAppDataToCloud();
       refreshAllViews();
     });
@@ -1502,7 +1599,6 @@
     tomorrow.setDate(tomorrow.getDate() + 2);
     document.getElementById('calcDate').min = tomorrow.toISOString().split('T')[0];
 
-    // Pintar caché inicial de inmediato y conectar con Supabase en tiempo real
     refreshAllViews();
     initCloudSync();
   </script>
