@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Exquisita Repostería Casera | Pasteles y Postres Artesanales</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,9 @@
     }
   </script>
   <style>
-    body {
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: #FFFFFF;
       color: #3E2723;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -40,7 +42,7 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
     .glass-nav {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(10px);
     }
     .logo-blend {
@@ -54,50 +56,56 @@
       60% { transform: scale(1.05); }
       100% { transform: scale(1); }
     }
-    ::-webkit-scrollbar { width: 8px; }
+    /* Evita zoom automático en iOS al tocar inputs/selects */
+    @media screen and (max-width: 768px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+    ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #FFFFFF; }
     ::-webkit-scrollbar-thumb { background: #D7C6BC; border-radius: 99px; }
   </style>
 </head>
-<body class="antialiased selection:bg-blush selection:text-cocoa bg-white">
+<body class="antialiased selection:bg-blush selection:text-cocoa bg-white pb-20 md:pb-0">
 
-  <!-- NAVEGACIÓN PRINCIPAL -->
+  <!-- NAVEGACIÓN PRINCIPAL CON LOGO GRANDE -->
   <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-sand">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <!-- Logotipo en la raíz de GitHub: logo.jpg -->
-        <div class="bg-white flex items-center justify-center overflow-hidden">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-24 sm:h-28 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-4 group min-w-0">
+        <!-- Logotipo grande en la raíz de GitHub: logo.jpg -->
+        <div class="bg-white flex items-center justify-center shrink-0">
           <img
             id="siteLogoImg"
             src="logo.jpg"
             alt="Exquisita Repostería Casera"
-            class="h-14 sm:h-16 w-auto object-contain bg-white logo-blend transition-transform duration-300 group-hover:scale-105"
+            class="h-20 w-20 sm:h-24 sm:w-24 object-contain bg-white logo-blend transition-transform duration-300 group-hover:scale-105"
             onerror="this.style.display='none'; document.getElementById('logoFallbackNav').classList.remove('hidden');"
           />
-          <div id="logoFallbackNav" class="hidden w-11 h-11 rounded-full bg-cocoa text-white flex items-center justify-center shadow-sm">
-            <svg class="w-6 h-6 text-caramel" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <div id="logoFallbackNav" class="hidden w-16 h-16 rounded-full bg-cocoa text-white flex items-center justify-center shadow-sm">
+            <svg class="w-8 h-8 text-caramel" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 0c-1.5 0-2.5 1-2.5 2.2 0 .9.6 1.6 1.5 1.8h2c.9-.2 1.5-.9 1.5-1.8C14.5 7 13.5 6 12 6zm-7 8h14l-1.2 7H6.2L5 14zm-1 0c0-1.7 1.3-3 3-3h10c1.7 0 3 1.3 3 3H4z"/>
             </svg>
           </div>
         </div>
-        <div>
-          <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-cocoa block leading-none">Exquisita</span>
-          <span class="text-[11px] uppercase tracking-[0.2em] text-carameldark font-semibold">Repostería Casera</span>
+        <div class="min-w-0">
+          <span class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-cocoa block leading-none truncate">Exquisita</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-carameldark font-bold block mt-1 truncate">Repostería Casera</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-mocha">
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-mocha">
         <a href="#catalogo" class="hover:text-cocoa transition">Catálogo</a>
         <a href="#cotizador" class="hover:text-cocoa transition">Cotizador en Vivo</a>
         <a href="#como-pedir" class="hover:text-cocoa transition">Cómo Pedir</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <a href="#cotizador" class="hidden sm:inline-flex items-center gap-2 bg-cocoa text-white text-sm font-semibold px-4 py-2.5 rounded-full hover:bg-mocha transition shadow-sm">
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="#cotizador" class="hidden sm:inline-flex items-center gap-2 bg-cocoa text-white text-sm font-semibold px-5 py-3 rounded-full hover:bg-mocha transition shadow-sm">
           <span>Armar Pastel</span>
         </a>
-        <button id="btnOpenAdmin" class="inline-flex items-center gap-1.5 border border-cocoa/20 bg-cream text-cocoa text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-full hover:bg-sand transition" title="Panel de Administrador">
-          <svg class="w-4 h-4 text-carameldark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="btnOpenAdmin" class="inline-flex items-center gap-1.5 border border-cocoa/20 bg-cream text-cocoa text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 sm:py-3 rounded-full hover:bg-sand transition" title="Panel de Administrador">
+          <svg class="w-4 h-4 text-carameldark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
           </svg>
@@ -108,49 +116,49 @@
   </header>
 
   <!-- HERO SECTION -->
-  <section class="pt-28 pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 bg-white">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 md:gap-12 items-center">
-      <div class="md:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream border border-sand text-xs font-semibold text-mocha">
-          <span class="w-2 h-2 rounded-full bg-caramel"></span>
-          Hecho en casa sobre pedido • WhatsApp: 228 603 2120
+  <section class="pt-32 pb-12 md:pt-40 md:pb-24 px-4 sm:px-6 bg-white">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+      <div class="md:col-span-7 space-y-5 sm:space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream border border-sand text-[11px] sm:text-xs font-semibold text-mocha">
+          <span class="w-2 h-2 rounded-full bg-caramel shrink-0"></span>
+          <span>Hecho en casa sobre pedido • WhatsApp: 228 603 2120</span>
         </div>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-cocoa leading-[1.08]">
           El sabor artesanal de casa en cada <span class="italic text-carameldark font-semibold">rebanada.</span>
         </h1>
-        <p class="text-base sm:text-lg text-mocha/90 max-w-xl leading-relaxed">
+        <p class="text-sm sm:text-lg text-mocha/90 max-w-xl leading-relaxed">
           Pasteles tres leches, pan de zanahoria, pays, cheesecakes y postres personalizados. Elige tu base, selecciona tu relleno favorito y genera tu ticket de pedido al instante.
         </p>
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="#cotizador" class="bg-cocoa text-white font-semibold px-7 py-4 rounded-full hover:bg-mocha transition shadow-md flex items-center gap-2">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
+          <a href="#cotizador" class="bg-cocoa text-white font-semibold px-7 py-4 rounded-full hover:bg-mocha transition shadow-md flex items-center justify-center gap-2 text-center">
             <span>Cotizar mi Pastel Ahora</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
           </a>
-          <a href="#catalogo" class="bg-cream text-cocoa border border-sand font-semibold px-7 py-4 rounded-full hover:bg-sand transition">
+          <a href="#catalogo" class="bg-cream text-cocoa border border-sand font-semibold px-7 py-4 rounded-full hover:bg-sand transition text-center">
             Ver Catálogo
           </a>
         </div>
-        <div class="pt-4 flex flex-wrap items-center gap-6 text-xs sm:text-sm text-mocha">
+        <div class="pt-2 grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-mocha">
           <div class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-carameldark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <svg class="w-5 h-5 text-carameldark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             <span>Ingredientes frescos</span>
           </div>
           <div class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-carameldark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <svg class="w-5 h-5 text-carameldark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             <span>Ticket visual descargable</span>
           </div>
           <div class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-carameldark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            <span>Sin pagos en línea: directo por WhatsApp</span>
+            <svg class="w-5 h-5 text-carameldark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span>Directo por WhatsApp</span>
           </div>
         </div>
       </div>
 
       <div class="md:col-span-5 relative">
-        <div class="relative rounded-[2rem] overflow-hidden shadow-xl border-4 border-cream aspect-[4/5] bg-cream">
+        <div class="relative rounded-[2rem] overflow-hidden shadow-xl border-4 border-cream aspect-[4/4] sm:aspect-[4/5] bg-cream">
           <img id="heroShowcaseImg" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="Pastel artesanal Exquisita Repostería Casera" class="w-full h-full object-cover" />
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-cocoa/90 via-cocoa/40 to-transparent p-6 text-white">
-            <span class="text-xs uppercase tracking-widest text-blush font-semibold">Especialidad de la casa</span>
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-cocoa/90 via-cocoa/45 to-transparent p-5 sm:p-6 text-white">
+            <span class="text-[11px] uppercase tracking-widest text-blush font-semibold">Especialidad de la casa</span>
             <p class="font-display text-2xl font-bold mt-0.5">Pastel 3 Leches Personalizado</p>
             <p class="text-xs text-white/85 mt-1">Con relleno a elegir: cajeta con nuez, fresas con crema, Milky Way y más.</p>
           </div>
@@ -160,129 +168,129 @@
   </section>
 
   <!-- SECCIÓN CATÁLOGO DINÁMICO -->
-  <section id="catalogo" class="py-16 md:py-24 px-4 sm:px-6 bg-cream/60 border-y border-sand">
+  <section id="catalogo" class="py-14 md:py-24 px-4 sm:px-6 bg-cream/60 border-y border-sand">
     <div class="max-w-6xl mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-10">
         <div>
           <span class="text-xs uppercase tracking-[0.2em] text-carameldark font-bold">Nuestras Creaciones</span>
           <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa mt-1">Catálogo y Precios Base</h2>
           <p class="text-mocha text-sm sm:text-base mt-2 max-w-xl">
-            Selecciona cualquier pastel o postre para cargarlo directamente en el cotizador y personalizar su tamaño, pan y relleno.
+            Toca cualquier pastel o postre para cargarlo en el cotizador y elegir su tamaño, tipo de pan y relleno.
           </p>
         </div>
 
-        <!-- Filtros por categoría -->
+        <!-- Filtros por categoría adaptados a móvil sin desbordar -->
         <div id="categoryFilters" class="flex flex-wrap gap-2">
-          <button data-cat="Todos" class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cocoa text-white transition">Todos</button>
-          <button data-cat="Pasteles" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-mocha border border-sand hover:bg-sand/50 transition">Pasteles</button>
-          <button data-cat="Pays y Cheesecakes" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-mocha border border-sand hover:bg-sand/50 transition">Pays y Cheesecakes</button>
-          <button data-cat="Postres y Gelatina" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-mocha border border-sand hover:bg-sand/50 transition">Postres y Gelatina</button>
-          <button data-cat="Temporada" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-mocha border border-sand hover:bg-sand/50 transition">Temporada</button>
+          <button data-cat="Todos" class="cat-btn active px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cocoa text-white transition">Todos</button>
+          <button data-cat="Pasteles" class="cat-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-mocha border border-sand hover:bg-sand/50 transition">Pasteles</button>
+          <button data-cat="Pays y Cheesecakes" class="cat-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-mocha border border-sand hover:bg-sand/50 transition">Pays y Cheesecakes</button>
+          <button data-cat="Postres y Gelatina" class="cat-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-mocha border border-sand hover:bg-sand/50 transition">Postres y Gelatina</button>
+          <button data-cat="Temporada" class="cat-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-mocha border border-sand hover:bg-sand/50 transition">Temporada</button>
         </div>
       </div>
 
       <!-- Grid de Productos -->
-      <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
     </div>
   </section>
 
-  <!-- COTIZADOR EN TIEMPO REAL -->
-  <section id="cotizador" class="py-16 md:py-24 px-4 sm:px-6 bg-white">
+  <!-- COTIZADOR EN TIEMPO REAL OPTIMIZADO PARA MÓVIL -->
+  <section id="cotizador" class="py-14 md:py-24 px-4 sm:px-6 bg-white">
     <div class="max-w-6xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
         <span class="text-xs uppercase tracking-[0.2em] text-carameldark font-bold">Precio Transparente al Instante</span>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa mt-1">Arma y Cotiza tu Pedido</h2>
         <p class="text-mocha text-sm sm:text-base mt-2">
-          Personaliza tu pedido, genera tu ticket en imagen con un clic y envíalo directo por WhatsApp.
+          Selecciona el pastel, tamaño, tipo de pan y relleno. El precio cambia al momento.
         </p>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-start">
         <!-- Formulario de Configuración -->
-        <div class="lg:col-span-7 bg-cream rounded-3xl p-6 sm:p-8 border border-sand shadow-sm space-y-6">
+        <div class="lg:col-span-7 bg-cream rounded-3xl p-5 sm:p-8 border border-sand shadow-sm space-y-6">
           <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">1. Elige el producto base</label>
-            <select id="calcProduct" class="w-full rounded-2xl border border-sand bg-white px-4 py-3.5 text-cocoa font-semibold focus:outline-none focus:border-caramel"></select>
+            <label for="calcProduct" class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">1. Elige el producto base</label>
+            <select id="calcProduct" class="w-full rounded-2xl border border-sand bg-white px-4 py-4 text-cocoa font-semibold focus:outline-none focus:border-caramel shadow-2xs"></select>
           </div>
 
           <div id="cakeOptionsGroup" class="space-y-6">
             <div>
               <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">2. Tamaño / Porciones aproximadas</label>
-              <div id="calcSizeOptions" class="grid sm:grid-cols-3 gap-3"></div>
+              <div id="calcSizeOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3"></div>
             </div>
 
             <div>
-              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">3. Tipo de Pan</label>
-              <select id="calcBread" class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-cocoa font-medium focus:outline-none focus:border-caramel"></select>
+              <label for="calcBread" class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">3. Tipo de Pan</label>
+              <select id="calcBread" class="w-full rounded-2xl border border-sand bg-white px-4 py-4 text-cocoa font-medium focus:outline-none focus:border-caramel shadow-2xs"></select>
             </div>
 
             <div>
-              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">4. Relleno (actualiza el precio según sabor)</label>
-              <select id="calcFilling" class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-cocoa font-medium focus:outline-none focus:border-caramel"></select>
+              <label for="calcFilling" class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">4. Relleno (actualiza el precio según sabor)</label>
+              <select id="calcFilling" class="w-full rounded-2xl border border-sand bg-white px-4 py-4 text-cocoa font-medium focus:outline-none focus:border-caramel shadow-2xs"></select>
             </div>
 
             <div>
-              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">5. Estilo de Decoración</label>
-              <select id="calcDecor" class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-cocoa font-medium focus:outline-none focus:border-caramel"></select>
+              <label for="calcDecor" class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">5. Estilo de Decoración</label>
+              <select id="calcDecor" class="w-full rounded-2xl border border-sand bg-white px-4 py-4 text-cocoa font-medium focus:outline-none focus:border-caramel shadow-2xs"></select>
             </div>
           </div>
 
           <!-- Cantidad y Fecha -->
-          <div class="grid sm:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Cantidad</label>
-              <div class="flex items-center border border-sand rounded-2xl bg-white overflow-hidden">
-                <button type="button" id="btnQtyMinus" class="px-4 py-3 text-cocoa font-bold hover:bg-sand/50 transition">−</button>
+              <div class="flex items-center border border-sand rounded-2xl bg-white overflow-hidden h-[54px]">
+                <button type="button" id="btnQtyMinus" class="w-14 h-full text-cocoa text-xl font-bold hover:bg-sand/50 active:bg-sand transition">−</button>
                 <input type="number" id="calcQty" value="1" min="1" max="50" class="w-full text-center font-bold text-cocoa bg-transparent focus:outline-none" readonly />
-                <button type="button" id="btnQtyPlus" class="px-4 py-3 text-cocoa font-bold hover:bg-sand/50 transition">+</button>
+                <button type="button" id="btnQtyPlus" class="w-14 h-full text-cocoa text-xl font-bold hover:bg-sand/50 active:bg-sand transition">+</button>
               </div>
             </div>
             <div>
-              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Fecha deseada de entrega</label>
-              <input type="date" id="calcDate" class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-cocoa font-medium focus:outline-none focus:border-caramel" />
+              <label for="calcDate" class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Fecha deseada de entrega</label>
+              <input type="date" id="calcDate" class="w-full h-[54px] rounded-2xl border border-sand bg-white px-4 text-cocoa font-medium focus:outline-none focus:border-caramel" />
             </div>
           </div>
 
           <!-- Nombre cliente y Notas -->
-          <div class="grid sm:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Tu nombre (para el ticket)</label>
-              <input type="text" id="calcClientName" placeholder="Ej. Sofía Martínez" class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-sm text-cocoa placeholder:text-mocha/50 focus:outline-none focus:border-caramel" />
+              <label for="calcClientName" class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Tu nombre (para el ticket)</label>
+              <input type="text" id="calcClientName" placeholder="Ej. Sofía Martínez" class="w-full rounded-2xl border border-sand bg-white px-4 py-3.5 text-cocoa placeholder:text-mocha/50 focus:outline-none focus:border-caramel" />
             </div>
             <div>
-              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Temática o dedicatoria</label>
-              <input type="text" id="calcNotes" placeholder="Ej. Stitch, 'Felicidades'..." class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-sm text-cocoa placeholder:text-mocha/50 focus:outline-none focus:border-caramel" />
+              <label for="calcNotes" class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Temática o dedicatoria</label>
+              <input type="text" id="calcNotes" placeholder="Ej. Stitch, 'Felicidades'..." class="w-full rounded-2xl border border-sand bg-white px-4 py-3.5 text-cocoa placeholder:text-mocha/50 focus:outline-none focus:border-caramel" />
             </div>
           </div>
         </div>
 
         <!-- Resumen de Ticket en Vivo -->
-        <div class="lg:col-span-5 bg-cocoa text-white rounded-3xl p-6 sm:p-8 shadow-xl lg:sticky lg:top-28">
-          <div class="flex items-center justify-between border-b border-white/15 pb-4">
-            <div>
+        <div class="lg:col-span-5 bg-cocoa text-white rounded-3xl p-5 sm:p-8 shadow-xl lg:sticky lg:top-32">
+          <div class="flex items-center justify-between gap-3 border-b border-white/15 pb-4">
+            <div class="min-w-0">
               <span class="text-xs uppercase tracking-widest text-caramel font-bold">Cotización Estimada</span>
-              <h3 class="font-display text-2xl font-bold mt-0.5">Resumen de tu Pedido</h3>
+              <h3 class="font-display text-2xl font-bold mt-0.5 truncate">Resumen de tu Pedido</h3>
             </div>
-            <img id="summaryThumb" src="" alt="" class="w-14 h-14 rounded-2xl object-cover border border-white/20 bg-white" />
+            <img id="summaryThumb" src="" alt="" class="w-14 h-14 rounded-2xl object-cover border border-white/20 bg-white shrink-0" />
           </div>
 
           <!-- Desglose línea por línea -->
           <div id="priceBreakdown" class="py-5 space-y-3 text-sm border-b border-white/15"></div>
 
           <!-- Total Dinámico -->
-          <div class="py-5 flex items-baseline justify-between">
+          <div class="py-5 flex items-baseline justify-between gap-2">
             <div>
               <span class="text-xs uppercase tracking-wider text-white/75 block">Total Estimado</span>
-              <span class="text-[11px] text-white/60">Sujeto a confirmación de disponibilidad</span>
+              <span class="text-[11px] text-white/60 block">Sujeto a disponibilidad</span>
             </div>
-            <div class="text-right">
+            <div class="text-right shrink-0">
               <span id="liveTotalPrice" class="font-display text-4xl sm:text-5xl font-bold text-caramel">$0</span>
               <span class="text-xs text-white/75 font-semibold ml-1">MXN</span>
             </div>
           </div>
 
-          <button id="btnGenerateTicket" class="w-full bg-caramel hover:bg-carameldark text-white font-bold py-4 px-6 rounded-2xl transition shadow-lg flex items-center justify-center gap-2.5 text-base cursor-pointer">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <button id="btnGenerateTicket" class="w-full bg-caramel hover:bg-carameldark text-white font-bold py-4 px-5 rounded-2xl transition shadow-lg flex items-center justify-center gap-2.5 text-base cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
             </svg>
             <span>Generar Ticket de Pedido</span>
@@ -296,13 +304,13 @@
   </section>
 
   <!-- CÓMO PEDIR -->
-  <section id="como-pedir" class="py-16 px-4 sm:px-6 bg-cream border-t border-sand">
+  <section id="como-pedir" class="py-14 px-4 sm:px-6 bg-cream border-t border-sand">
     <div class="max-w-5xl mx-auto">
-      <div class="text-center mb-12">
+      <div class="text-center mb-10">
         <span class="text-xs uppercase tracking-[0.2em] text-carameldark font-bold">Proceso Sencillo</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-cocoa mt-1">¿Cómo hacer tu pedido?</h2>
       </div>
-      <div class="grid md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
         <div class="bg-white p-6 rounded-3xl border border-sand shadow-sm">
           <div class="w-10 h-10 rounded-full bg-cocoa text-caramel font-display font-bold text-xl flex items-center justify-center mb-4">1</div>
           <h3 class="font-display text-2xl font-bold text-cocoa mb-2">Personaliza y genera tu ticket</h3>
@@ -322,25 +330,25 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- FOOTER CON LOGO GRANDE -->
   <footer class="bg-white text-cocoa py-12 px-4 sm:px-6 border-t border-sand">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div class="flex flex-col sm:flex-row items-center gap-4">
         <img
           src="logo.jpg"
           alt="Exquisita Repostería Casera"
-          class="h-16 w-auto object-contain bg-white logo-blend"
+          class="h-24 w-24 sm:h-28 sm:w-28 object-contain bg-white logo-blend"
           onerror="this.style.display='none'"
         />
         <div>
-          <p class="font-display text-2xl font-bold text-cocoa">Exquisita Repostería Casera</p>
-          <p class="text-xs text-mocha mt-1">
+          <p class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Exquisita Repostería Casera</p>
+          <p class="text-xs sm:text-sm text-mocha mt-1">
             Pedidos y cotizaciones por WhatsApp:
             <a href="https://wa.me/5212286032120" target="_blank" class="font-bold text-cocoa underline hover:text-carameldark">228 603 2120</a>
           </p>
         </div>
       </div>
-      <div class="flex items-center gap-4 text-xs text-mocha">
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-mocha">
         <button id="btnFooterAdmin" class="underline hover:text-cocoa font-medium transition">Acceso Administrador</button>
         <span>•</span>
         <span>© 2026 Exquisita Repostería Casera</span>
@@ -348,22 +356,43 @@
     </div>
   </footer>
 
-  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <!-- BARRA FLOTANTE INFERIOR EN CELULAR (PRECIO EN VIVO + GENERAR TICKET) -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-cocoa text-white px-4 py-3 border-t border-white/15 shadow-2xl flex items-center justify-between gap-3">
+    <div class="min-w-0">
+      <span class="text-[10px] uppercase tracking-wider text-white/75 block leading-none">Total estimado</span>
+      <span id="mobileStickyPrice" class="font-display text-2xl font-bold text-caramel leading-tight">$0 MXN</span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button onclick="drawAndDownloadTicket()" class="bg-caramel active:bg-carameldark text-white text-xs font-bold px-4 py-3 rounded-full shadow-md">
+        Generar Ticket
+      </button>
+      <a
+        href="https://wa.me/5212286032120?text=%C2%A1Hola%20Exquisita%20Reposter%C3%ADa%20Casera!%20Me%20gustar%C3%ADa%20hacer%20un%20pedido."
+        target="_blank"
+        aria-label="WhatsApp"
+        class="bg-[#25D366] text-cocoa p-2.5 rounded-full shadow-md flex items-center justify-center"
+      >
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP EN ESCRITORIO -->
   <a
     href="https://wa.me/5212286032120?text=%C2%A1Hola%20Exquisita%20Reposter%C3%ADa%20Casera!%20Me%20gustar%C3%ADa%20hacer%20un%20pedido."
     target="_blank"
     aria-label="Contactar por WhatsApp al 228 603 2120"
-    class="fixed bottom-5 right-5 z-40 bg-[#25D366] hover:bg-[#20bd5a] text-cocoa font-bold px-4 py-3.5 rounded-full shadow-xl flex items-center gap-2 transition transform hover:scale-105"
+    class="hidden md:flex fixed bottom-5 right-5 z-40 bg-[#25D366] hover:bg-[#20bd5a] text-cocoa font-bold px-4 py-3.5 rounded-full shadow-xl items-center gap-2 transition transform hover:scale-105"
   >
     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-    <span class="text-xs sm:text-sm hidden sm:inline">228 603 2120</span>
+    <span class="text-sm">228 603 2120</span>
   </a>
 
   <!-- ===================================================================== -->
   <!-- MODAL DE TICKET GENERADO EN IMAGEN + ENVÍO A WHATSAPP                 -->
   <!-- ===================================================================== -->
-  <div id="ticketModal" class="fixed inset-0 z-50 hidden bg-cocoa/75 backdrop-blur-sm overflow-y-auto flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-7 border border-sand shadow-2xl space-y-5 my-auto">
+  <div id="ticketModal" class="fixed inset-0 z-50 hidden bg-cocoa/75 backdrop-blur-sm overflow-y-auto flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-7 border border-sand shadow-2xl space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-sand pb-3">
         <div>
           <span class="text-[11px] uppercase tracking-widest text-carameldark font-bold">¡Listo para enviar!</span>
@@ -372,29 +401,26 @@
         <button id="btnCloseTicketModal" class="text-mocha hover:text-cocoa text-2xl leading-none p-1">&times;</button>
       </div>
 
-      <!-- Aviso de descarga -->
       <div class="bg-cream border border-sand rounded-2xl p-3.5 flex items-start gap-3 text-xs text-mocha">
         <span class="w-6 h-6 rounded-full bg-caramel text-white font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
         <div>
           <p class="font-bold text-cocoa">¡Ticket generado y descargado!</p>
-          <p class="mt-0.5">Ahora presiona el botón verde de abajo para abrir WhatsApp y <strong>adjunta esta imagen de ticket</strong> en el chat.</p>
+          <p class="mt-0.5">Presiona el botón verde para abrir WhatsApp y <strong>adjunta esta imagen de ticket</strong> en el chat.</p>
         </div>
       </div>
 
-      <!-- Vista previa de la imagen generada -->
-      <div class="bg-sand/40 p-3 rounded-2xl border border-sand flex justify-center max-h-[340px] overflow-y-auto">
-        <img id="ticketPreviewImg" src="" alt="Ticket de Pedido Exquisita Repostería Casera" class="w-full max-w-[300px] h-auto rounded-xl shadow-md border border-sand" />
+      <div class="bg-sand/40 p-3 rounded-2xl border border-sand flex justify-center max-h-[300px] sm:max-h-[340px] overflow-y-auto">
+        <img id="ticketPreviewImg" src="" alt="Ticket de Pedido Exquisita Repostería Casera" class="w-full max-w-[280px] h-auto rounded-xl shadow-md border border-sand" />
       </div>
 
-      <!-- Botones de acción -->
       <div class="space-y-2.5">
         <button id="btnGoWhatsAppWithTicket" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-cocoa font-bold py-4 px-5 rounded-2xl transition shadow-lg flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer">
-          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
           <span>Abrir WhatsApp y Subir mi Ticket</span>
         </button>
 
         <button id="btnDownloadTicketAgain" class="w-full bg-cream hover:bg-sand text-cocoa border border-sand font-semibold py-2.5 px-4 rounded-xl transition text-xs flex items-center justify-center gap-1.5 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           <span>Volver a descargar imagen del ticket</span>
         </button>
       </div>
@@ -424,33 +450,33 @@
   <!-- PANEL DE ADMINISTRADOR COMPLETO                                       -->
   <!-- ===================================================================== -->
   <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-cocoa/70 backdrop-blur-sm overflow-y-auto">
-    <div class="min-h-screen px-3 sm:px-6 py-6 flex justify-center">
+    <div class="min-h-screen px-3 sm:px-6 py-4 sm:py-6 flex justify-center">
       <div class="bg-white rounded-3xl max-w-5xl w-full border border-sand shadow-2xl overflow-hidden flex flex-col">
-        <div class="bg-cocoa text-white px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="bg-cocoa text-white px-5 sm:px-6 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <span class="text-[11px] uppercase tracking-widest text-caramel font-bold">Panel de Control</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold">Administrador de Catálogo y Precios</h2>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">Administrador de Catálogo</h2>
           </div>
-          <div class="flex items-center gap-2.5">
-            <button id="btnResetDemo" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-full transition" title="Restaurar datos originales">Restaurar fábrica</button>
-            <button id="btnCloseAdminPanel" class="bg-caramel hover:bg-carameldark text-white text-sm font-semibold px-4 py-2 rounded-full transition">Guardar y Salir</button>
+          <div class="flex items-center gap-2">
+            <button id="btnResetDemo" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-full transition" title="Restaurar datos originales">Restaurar</button>
+            <button id="btnCloseAdminPanel" class="bg-caramel hover:bg-carameldark text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">Guardar y Salir</button>
           </div>
         </div>
 
-        <div class="bg-cream border-b border-sand px-6 flex gap-6 text-sm font-semibold">
-          <button data-tab="tabProducts" class="admin-tab py-3.5 border-b-2 border-cocoa text-cocoa">1. Pasteles y Fotos (Precios Base)</button>
-          <button data-tab="tabModifiers" class="admin-tab py-3.5 border-b-2 border-transparent text-mocha hover:text-cocoa">2. Precios de Rellenos, Pan y Tamaños</button>
+        <div class="bg-cream border-b border-sand px-4 sm:px-6 flex gap-4 sm:gap-6 text-xs sm:text-sm font-semibold overflow-x-auto">
+          <button data-tab="tabProducts" class="admin-tab py-3.5 border-b-2 border-cocoa text-cocoa whitespace-nowrap">1. Pasteles y Fotos (Precios Base)</button>
+          <button data-tab="tabModifiers" class="admin-tab py-3.5 border-b-2 border-transparent text-mocha hover:text-cocoa whitespace-nowrap">2. Rellenos, Pan y Tamaños</button>
         </div>
 
-        <div id="tabProducts" class="p-6 space-y-8">
-          <form id="adminProductForm" class="bg-cream p-5 sm:p-6 rounded-2xl border border-sand space-y-4">
+        <div id="tabProducts" class="p-4 sm:p-6 space-y-8">
+          <form id="adminProductForm" class="bg-cream p-4 sm:p-6 rounded-2xl border border-sand space-y-4">
             <div class="flex items-center justify-between">
               <h3 id="formProductTitle" class="font-display text-2xl font-bold text-cocoa">Agregar Nuevo Pastel / Postre</h3>
               <button type="button" id="btnCancelEdit" class="hidden text-xs font-semibold text-carameldark underline">Cancelar edición</button>
             </div>
             <input type="hidden" id="editProductId" value="" />
 
-            <div class="grid sm:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label class="block text-xs font-bold text-mocha mb-1">Nombre del producto *</label>
                 <input type="text" id="prodName" required placeholder="Ej. Pastel 3 Leches Durazno" class="w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-sm text-cocoa focus:outline-none focus:border-caramel" />
@@ -466,12 +492,11 @@
               </div>
               <div>
                 <label class="block text-xs font-bold text-mocha mb-1">Precio Base ($ MXN) *</label>
-                <!-- Precio base libre: admite cualquier número entero o con decimales -->
                 <input type="number" id="prodBasePrice" required min="0" step="any" inputmode="decimal" placeholder="Ej. 400" class="w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-sm text-cocoa font-bold focus:outline-none focus:border-caramel" />
               </div>
             </div>
 
-            <div class="grid sm:grid-cols-2 gap-4 items-center">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
               <div>
                 <label class="block text-xs font-bold text-mocha mb-1">Subir fotografía desde dispositivo</label>
                 <input type="file" id="prodImageFile" accept="image/*" class="w-full text-xs text-mocha file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-cocoa file:text-white hover:file:bg-mocha cursor-pointer" />
@@ -487,12 +512,12 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-between pt-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
               <label class="inline-flex items-center gap-2 text-xs font-semibold text-cocoa cursor-pointer">
                 <input type="checkbox" id="prodCustomizable" checked class="rounded text-cocoa focus:ring-caramel" />
                 <span>Permitir elegir tamaño, pan y relleno en el cotizador</span>
               </label>
-              <button type="submit" class="bg-cocoa text-white text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-mocha transition shadow-sm">
+              <button type="submit" class="bg-cocoa text-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-mocha transition shadow-sm">
                 Guardar Producto
               </button>
             </div>
@@ -500,16 +525,16 @@
 
           <div>
             <h3 class="font-display text-2xl font-bold text-cocoa mb-4">Productos Activos en la Página</h3>
-            <div id="adminProductList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div id="adminProductList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
           </div>
         </div>
 
-        <div id="tabModifiers" class="p-6 hidden space-y-8">
+        <div id="tabModifiers" class="p-4 sm:p-6 hidden space-y-8">
           <p class="text-sm text-mocha bg-cream p-4 rounded-2xl border border-sand">
             Aquí defines cuánto dinero extra se suma automáticamente al <strong>precio base</strong> cuando el cliente elige un tipo de pan, un relleno premium o un tamaño más grande.
           </p>
 
-          <div class="grid md:grid-cols-3 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="bg-cream p-5 rounded-2xl border border-sand space-y-4">
               <h4 class="font-display text-xl font-bold text-cocoa">Rellenos (+$ MXN)</h4>
               <div id="adminFillingsList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
@@ -707,19 +732,17 @@
               ${prod.category}
             </span>
           </div>
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
             <div>
-              <div class="flex items-start justify-between gap-2">
-                <h3 class="font-display text-2xl font-bold text-cocoa leading-tight">${prod.name}</h3>
-              </div>
+              <h3 class="font-display text-2xl font-bold text-cocoa leading-tight">${prod.name}</h3>
               <p class="text-xs sm:text-sm text-mocha mt-2 leading-relaxed">${prod.description || ''}</p>
             </div>
-            <div class="pt-4 border-t border-sand flex items-center justify-between">
+            <div class="pt-4 border-t border-sand flex items-center justify-between gap-2">
               <div>
                 <span class="text-[11px] uppercase tracking-wider text-mocha block">Precio base</span>
                 <span class="font-display text-2xl font-bold text-cocoa">${formatMXN(prod.basePrice)} <small class="text-xs font-sans font-normal text-mocha">MXN</small></span>
               </div>
-              <button onclick="selectProductForQuote('${prod.id}')" class="bg-cocoa hover:bg-mocha text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full transition flex items-center gap-1.5 cursor-pointer">
+              <button onclick="selectProductForQuote('${prod.id}')" class="bg-cocoa hover:bg-mocha text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-full transition flex items-center gap-1.5 cursor-pointer shrink-0">
                 <span>${prod.customizable ? 'Personalizar' : 'Cotizar'}</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
               </button>
@@ -753,10 +776,10 @@
       sizeContainer.innerHTML = appData.sizes.map(s => {
         const isSelected = s.id === selectedSizeId;
         return `
-          <button type="button" onclick="selectSize('${s.id}')" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${isSelected ? 'border-cocoa bg-cocoa text-white shadow-sm' : 'border-sand bg-white text-cocoa hover:bg-sand/40'}">
-            <span class="block text-xs font-bold">${s.label}</span>
-            <span class="block text-[11px] mt-0.5 ${isSelected ? 'text-caramel' : 'text-mocha'}">
-              ${s.extra === 0 ? 'Incluido en base' : '+' + formatMXN(s.extra)}
+          <button type="button" onclick="selectSize('${s.id}')" class="text-left p-4 rounded-2xl border transition cursor-pointer flex sm:block items-center justify-between ${isSelected ? 'border-cocoa bg-cocoa text-white shadow-sm' : 'border-sand bg-white text-cocoa hover:bg-sand/40'}">
+            <span class="block text-sm sm:text-xs font-bold">${s.label}</span>
+            <span class="block text-xs sm:text-[11px] sm:mt-0.5 font-semibold ${isSelected ? 'text-caramel' : 'text-mocha'}">
+              ${s.extra === 0 ? 'Incluido' : '+' + formatMXN(s.extra)}
             </span>
           </button>
         `;
@@ -842,8 +865,8 @@
 
       const breakdownEl = document.getElementById('priceBreakdown');
       breakdownEl.innerHTML = lines.map(item => `
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-white/85">${item.label}</span>
+        <div class="flex items-start justify-between gap-3">
+          <span class="text-white/85 break-words">${item.label}</span>
           <span class="font-semibold text-white shrink-0">${item.amount === 0 ? 'Incluido' : '+' + formatMXN(item.amount)}</span>
         </div>
       `).join('') + (qty > 1 ? `
@@ -853,11 +876,17 @@
         </div>
       ` : '');
 
+      const formattedTotal = formatMXN(total);
       const totalEl = document.getElementById('liveTotalPrice');
-      totalEl.textContent = formatMXN(total);
+      totalEl.textContent = formattedTotal;
       totalEl.classList.remove('price-pop');
       void totalEl.offsetWidth;
       totalEl.classList.add('price-pop');
+
+      const mobileStickyEl = document.getElementById('mobileStickyPrice');
+      if (mobileStickyEl) {
+        mobileStickyEl.textContent = `${formattedTotal} MXN`;
+      }
     }
 
     // =========================================================================
@@ -893,7 +922,7 @@
       const canvas = document.createElement('canvas');
       const W = 760;
       const extraLinesCount = (clientName ? 1 : 0) + (dateVal ? 1 : 0) + (notes ? 2 : 0);
-      const H = 640 + (data.lines.length * 46) + (extraLinesCount * 36);
+      const H = 680 + (data.lines.length * 46) + (extraLinesCount * 36);
       canvas.width = W;
       canvas.height = H;
       const ctx = canvas.getContext('2d');
@@ -917,12 +946,13 @@
 
       let y = pad + 56;
 
+      // Logo más grande dentro del ticket
       const logoEl = document.getElementById('siteLogoImg');
       if (logoEl && logoEl.complete && logoEl.naturalWidth > 0 && logoEl.style.display !== 'none') {
-        const logoH = 74;
+        const logoH = 110;
         const logoW = (logoEl.naturalWidth / logoEl.naturalHeight) * logoH;
         ctx.drawImage(logoEl, (W - logoW) / 2, y - 20, logoW, logoH);
-        y += logoH + 14;
+        y += logoH + 16;
       }
 
       ctx.fillStyle = '#3E2723';
@@ -1253,8 +1283,8 @@
             </div>
           </div>
           <div class="flex items-center gap-2 pt-2 border-t border-sand">
-            <button type="button" onclick="editProduct('${p.id}')" class="flex-1 bg-white border border-sand hover:bg-sand/50 text-cocoa text-xs font-semibold py-2 rounded-xl transition">Editar Foto / Precio</button>
-            <button type="button" onclick="deleteProduct('${p.id}')" class="px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold rounded-xl transition">Borrar</button>
+            <button type="button" onclick="editProduct('${p.id}')" class="flex-1 bg-white border border-sand hover:bg-sand/50 text-cocoa text-xs font-semibold py-2.5 rounded-xl transition">Editar Foto / Precio</button>
+            <button type="button" onclick="deleteProduct('${p.id}')" class="px-3 py-2.5 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold rounded-xl transition">Borrar</button>
           </div>
         </div>
       `).join('');
