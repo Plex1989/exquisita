@@ -68,6 +68,7 @@
         <!-- Logotipo en la raíz de GitHub: logo.jpg -->
         <div class="bg-white flex items-center justify-center overflow-hidden">
           <img
+            id="siteLogoImg"
             src="logo.jpg"
             alt="Exquisita Repostería Casera"
             class="h-14 sm:h-16 w-auto object-contain bg-white logo-blend transition-transform duration-300 group-hover:scale-105"
@@ -106,7 +107,7 @@
     </div>
   </header>
 
-  <!-- HERO SECTION (FONDO BLANCO PURO PARA INTEGRAR LOGO.JPG) -->
+  <!-- HERO SECTION -->
   <section class="pt-28 pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 bg-white">
     <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 md:gap-12 items-center">
       <div class="md:col-span-7 space-y-6">
@@ -118,7 +119,7 @@
           El sabor artesanal de casa en cada <span class="italic text-carameldark font-semibold">rebanada.</span>
         </h1>
         <p class="text-base sm:text-lg text-mocha/90 max-w-xl leading-relaxed">
-          Pasteles tres leches, pan de zanahoria, pays, cheesecakes y postres personalizados. Elige tu base, selecciona tu relleno favorito y calcula el precio de tu pedido al instante.
+          Pasteles tres leches, pan de zanahoria, pays, cheesecakes y postres personalizados. Elige tu base, selecciona tu relleno favorito y genera tu ticket de pedido al instante.
         </p>
         <div class="flex flex-wrap items-center gap-4 pt-2">
           <a href="#cotizador" class="bg-cocoa text-white font-semibold px-7 py-4 rounded-full hover:bg-mocha transition shadow-md flex items-center gap-2">
@@ -136,11 +137,11 @@
           </div>
           <div class="flex items-center gap-2">
             <svg class="w-5 h-5 text-carameldark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            <span>Diseños y temáticas a medida</span>
+            <span>Ticket visual descargable</span>
           </div>
           <div class="flex items-center gap-2">
             <svg class="w-5 h-5 text-carameldark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            <span>Sin pagos en línea: acuerdas directo por WhatsApp</span>
+            <span>Sin pagos en línea: directo por WhatsApp</span>
           </div>
         </div>
       </div>
@@ -192,47 +193,41 @@
         <span class="text-xs uppercase tracking-[0.2em] text-carameldark font-bold">Precio Transparente al Instante</span>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa mt-1">Arma y Cotiza tu Pedido</h2>
         <p class="text-mocha text-sm sm:text-base mt-2">
-          El precio se actualiza automáticamente en tiempo real conforme eliges el producto base, tamaño, tipo de pan y relleno.
+          Personaliza tu pedido, genera tu ticket en imagen con un clic y envíalo directo por WhatsApp.
         </p>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-8 items-start">
         <!-- Formulario de Configuración -->
         <div class="lg:col-span-7 bg-cream rounded-3xl p-6 sm:p-8 border border-sand shadow-sm space-y-6">
-          <!-- Paso 1: Producto Base -->
           <div>
             <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">1. Elige el producto base</label>
             <select id="calcProduct" class="w-full rounded-2xl border border-sand bg-white px-4 py-3.5 text-cocoa font-semibold focus:outline-none focus:border-caramel"></select>
           </div>
 
-          <!-- Opciones dinámicas para Pasteles -->
           <div id="cakeOptionsGroup" class="space-y-6">
-            <!-- Paso 2: Tamaño -->
             <div>
               <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">2. Tamaño / Porciones aproximadas</label>
               <div id="calcSizeOptions" class="grid sm:grid-cols-3 gap-3"></div>
             </div>
 
-            <!-- Paso 3: Tipo de Pan -->
             <div>
               <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">3. Tipo de Pan</label>
               <select id="calcBread" class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-cocoa font-medium focus:outline-none focus:border-caramel"></select>
             </div>
 
-            <!-- Paso 4: Relleno -->
             <div>
               <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">4. Relleno (actualiza el precio según sabor)</label>
               <select id="calcFilling" class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-cocoa font-medium focus:outline-none focus:border-caramel"></select>
             </div>
 
-            <!-- Paso 5: Decoración -->
             <div>
               <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">5. Estilo de Decoración</label>
               <select id="calcDecor" class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-cocoa font-medium focus:outline-none focus:border-caramel"></select>
             </div>
           </div>
 
-          <!-- Cantidad -->
+          <!-- Cantidad y Fecha -->
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Cantidad</label>
@@ -248,10 +243,16 @@
             </div>
           </div>
 
-          <!-- Notas / Temática -->
-          <div>
-            <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Temática, dedicatoria o notas especiales</label>
-            <textarea id="calcNotes" rows="2" placeholder="Ej. Temática de Stitch, que diga 'Felicidades Sofía', o sabor de gelatina..." class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-sm text-cocoa placeholder:text-mocha/50 focus:outline-none focus:border-caramel"></textarea>
+          <!-- Nombre cliente y Notas -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Tu nombre (para el ticket)</label>
+              <input type="text" id="calcClientName" placeholder="Ej. Sofía Martínez" class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-sm text-cocoa placeholder:text-mocha/50 focus:outline-none focus:border-caramel" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Temática o dedicatoria</label>
+              <input type="text" id="calcNotes" placeholder="Ej. Stitch, 'Felicidades'..." class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-sm text-cocoa placeholder:text-mocha/50 focus:outline-none focus:border-caramel" />
+            </div>
           </div>
         </div>
 
@@ -280,12 +281,14 @@
             </div>
           </div>
 
-          <button id="btnSendWhatsApp" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-cocoa font-bold py-4 px-6 rounded-2xl transition shadow-lg flex items-center justify-center gap-2.5 text-base cursor-pointer">
-            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-            <span>Enviar Pedido al 228 603 2120</span>
+          <button id="btnGenerateTicket" class="w-full bg-caramel hover:bg-carameldark text-white font-bold py-4 px-6 rounded-2xl transition shadow-lg flex items-center justify-center gap-2.5 text-base cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span>Generar Ticket de Pedido</span>
           </button>
-          <p class="text-[11px] text-center text-white/70 mt-3">
-            Se abrirá WhatsApp directo con tu resumen listo para enviar y confirmar tu pedido.
+          <p class="text-[11px] text-center text-white/75 mt-3">
+            Se creará una imagen elegante de tu ticket y se descargará lista para adjuntar en WhatsApp.
           </p>
         </div>
       </div>
@@ -302,13 +305,13 @@
       <div class="grid md:grid-cols-3 gap-6">
         <div class="bg-white p-6 rounded-3xl border border-sand shadow-sm">
           <div class="w-10 h-10 rounded-full bg-cocoa text-caramel font-display font-bold text-xl flex items-center justify-center mb-4">1</div>
-          <h3 class="font-display text-2xl font-bold text-cocoa mb-2">Personaliza en la web</h3>
-          <p class="text-sm text-mocha leading-relaxed">Elige tu pastel o postre, selecciona tamaño, pan y relleno y revisa el costo actualizado al momento.</p>
+          <h3 class="font-display text-2xl font-bold text-cocoa mb-2">Personaliza y genera tu ticket</h3>
+          <p class="text-sm text-mocha leading-relaxed">Elige tu pastel o postre, selecciona tamaño, pan y relleno y descarga tu comprobante en imagen.</p>
         </div>
         <div class="bg-white p-6 rounded-3xl border border-sand shadow-sm">
           <div class="w-10 h-10 rounded-full bg-cocoa text-caramel font-display font-bold text-xl flex items-center justify-center mb-4">2</div>
-          <h3 class="font-display text-2xl font-bold text-cocoa mb-2">Mándalo por WhatsApp</h3>
-          <p class="text-sm text-mocha leading-relaxed">Con un clic envías tu resumen al <strong>228 603 2120</strong> para confirmar fecha de entrega y forma de pago.</p>
+          <h3 class="font-display text-2xl font-bold text-cocoa mb-2">Sube tu ticket a WhatsApp</h3>
+          <p class="text-sm text-mocha leading-relaxed">Abre el chat directo al <strong>228 603 2120</strong> y adjunta la imagen de tu ticket descargado.</p>
         </div>
         <div class="bg-white p-6 rounded-3xl border border-sand shadow-sm">
           <div class="w-10 h-10 rounded-full bg-cocoa text-caramel font-display font-bold text-xl flex items-center justify-center mb-4">3</div>
@@ -319,7 +322,7 @@
     </div>
   </section>
 
-  <!-- FOOTER CON LOGOTIPO EN FONDO BLANCO Y TELÉFONO DIRECTO -->
+  <!-- FOOTER -->
   <footer class="bg-white text-cocoa py-12 px-4 sm:px-6 border-t border-sand">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-4">
@@ -345,7 +348,7 @@
     </div>
   </footer>
 
-  <!-- BOTÓN FLOTANTE DE WHATSAPP DIRECTO -->
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
   <a
     href="https://wa.me/5212286032120?text=%C2%A1Hola%20Exquisita%20Reposter%C3%ADa%20Casera!%20Me%20gustar%C3%ADa%20hacer%20un%20pedido."
     target="_blank"
@@ -355,6 +358,48 @@
     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
     <span class="text-xs sm:text-sm hidden sm:inline">228 603 2120</span>
   </a>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE TICKET GENERADO EN IMAGEN + ENVÍO A WHATSAPP                 -->
+  <!-- ===================================================================== -->
+  <div id="ticketModal" class="fixed inset-0 z-50 hidden bg-cocoa/75 backdrop-blur-sm overflow-y-auto flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-7 border border-sand shadow-2xl space-y-5 my-auto">
+      <div class="flex items-center justify-between border-b border-sand pb-3">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-carameldark font-bold">¡Listo para enviar!</span>
+          <h3 class="font-display text-2xl font-bold text-cocoa">Tu Ticket de Pedido</h3>
+        </div>
+        <button id="btnCloseTicketModal" class="text-mocha hover:text-cocoa text-2xl leading-none p-1">&times;</button>
+      </div>
+
+      <!-- Aviso de descarga -->
+      <div class="bg-cream border border-sand rounded-2xl p-3.5 flex items-start gap-3 text-xs text-mocha">
+        <span class="w-6 h-6 rounded-full bg-caramel text-white font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+        <div>
+          <p class="font-bold text-cocoa">¡Ticket generado y descargado!</p>
+          <p class="mt-0.5">Ahora presiona el botón verde de abajo para abrir WhatsApp y <strong>adjunta esta imagen de ticket</strong> en el chat.</p>
+        </div>
+      </div>
+
+      <!-- Vista previa de la imagen generada -->
+      <div class="bg-sand/40 p-3 rounded-2xl border border-sand flex justify-center max-h-[340px] overflow-y-auto">
+        <img id="ticketPreviewImg" src="" alt="Ticket de Pedido Exquisita Repostería Casera" class="w-full max-w-[300px] h-auto rounded-xl shadow-md border border-sand" />
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="space-y-2.5">
+        <button id="btnGoWhatsAppWithTicket" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-cocoa font-bold py-4 px-5 rounded-2xl transition shadow-lg flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>Abrir WhatsApp y Subir mi Ticket</span>
+        </button>
+
+        <button id="btnDownloadTicketAgain" class="w-full bg-cream hover:bg-sand text-cocoa border border-sand font-semibold py-2.5 px-4 rounded-xl transition text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Volver a descargar imagen del ticket</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- MODAL DE ACCESO ADMINISTRADOR (PIN)                                   -->
@@ -376,12 +421,11 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- PANEL DE ADMINISTRADOR COMPLETO (DRAWER / MODAL)                      -->
+  <!-- PANEL DE ADMINISTRADOR COMPLETO                                       -->
   <!-- ===================================================================== -->
   <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-cocoa/70 backdrop-blur-sm overflow-y-auto">
     <div class="min-h-screen px-3 sm:px-6 py-6 flex justify-center">
       <div class="bg-white rounded-3xl max-w-5xl w-full border border-sand shadow-2xl overflow-hidden flex flex-col">
-        <!-- Header del Admin -->
         <div class="bg-cocoa text-white px-6 py-5 flex flex-wrap items-center justify-between gap-4">
           <div>
             <span class="text-[11px] uppercase tracking-widest text-caramel font-bold">Panel de Control</span>
@@ -393,13 +437,11 @@
           </div>
         </div>
 
-        <!-- Tabs del Admin -->
         <div class="bg-cream border-b border-sand px-6 flex gap-6 text-sm font-semibold">
           <button data-tab="tabProducts" class="admin-tab py-3.5 border-b-2 border-cocoa text-cocoa">1. Pasteles y Fotos (Precios Base)</button>
           <button data-tab="tabModifiers" class="admin-tab py-3.5 border-b-2 border-transparent text-mocha hover:text-cocoa">2. Precios de Rellenos, Pan y Tamaños</button>
         </div>
 
-        <!-- Contenido Tab 1: Productos -->
         <div id="tabProducts" class="p-6 space-y-8">
           <form id="adminProductForm" class="bg-cream p-5 sm:p-6 rounded-2xl border border-sand space-y-4">
             <div class="flex items-center justify-between">
@@ -455,21 +497,18 @@
             </div>
           </form>
 
-          <!-- Lista de Productos Existentes -->
           <div>
             <h3 class="font-display text-2xl font-bold text-cocoa mb-4">Productos Activos en la Página</h3>
             <div id="adminProductList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
           </div>
         </div>
 
-        <!-- Contenido Tab 2: Modificadores -->
         <div id="tabModifiers" class="p-6 hidden space-y-8">
           <p class="text-sm text-mocha bg-cream p-4 rounded-2xl border border-sand">
-            Aquí defines cuánto dinero extra se suma automáticamente al <strong>precio base</strong> cuando el cliente elige un tipo de pan, un relleno premium (como nuez de macadamia o Milky Way) o un tamaño más grande.
+            Aquí defines cuánto dinero extra se suma automáticamente al <strong>precio base</strong> cuando el cliente elige un tipo de pan, un relleno premium o un tamaño más grande.
           </p>
 
           <div class="grid md:grid-cols-3 gap-6">
-            <!-- Rellenos -->
             <div class="bg-cream p-5 rounded-2xl border border-sand space-y-4">
               <h4 class="font-display text-xl font-bold text-cocoa">Rellenos (+$ MXN)</h4>
               <div id="adminFillingsList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
@@ -480,7 +519,6 @@
               </div>
             </div>
 
-            <!-- Tipos de Pan -->
             <div class="bg-cream p-5 rounded-2xl border border-sand space-y-4">
               <h4 class="font-display text-xl font-bold text-cocoa">Tipos de Pan (+$ MXN)</h4>
               <div id="adminBreadsList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
@@ -491,7 +529,6 @@
               </div>
             </div>
 
-            <!-- Tamaños -->
             <div class="bg-cream p-5 rounded-2xl border border-sand space-y-4">
               <h4 class="font-display text-xl font-bold text-cocoa">Tamaños / Porciones (+$ MXN)</h4>
               <div id="adminSizesList" class="space-y-2.5"></div>
@@ -503,10 +540,9 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- LÓGICA DE DATOS, COTIZADOR EN TIEMPO REAL Y ADMINISTRADOR             -->
+  <!-- LÓGICA DE DATOS, GENERADOR DE TICKET EN IMAGEN Y ADMINISTRADOR        -->
   <!-- ===================================================================== -->
   <script>
-    // Número oficial de WhatsApp de pedidos: +52 1 228 603 2120
     const WHATSAPP_NUMBER = '5212286032120';
     const ADMIN_PIN = '1234';
     const STORAGE_KEY = 'exquisita_reposteria_data_v1';
@@ -629,6 +665,8 @@
     let appData = loadAppData();
     let activeCategory = 'Todos';
     let selectedSizeId = appData.sizes[0].id;
+    let lastGeneratedTicketDataUrl = '';
+    let lastGeneratedFolio = '';
 
     function loadAppData() {
       try {
@@ -758,11 +796,9 @@
       updateLiveQuote();
     }
 
-    function updateLiveQuote() {
+    function getQuoteSummaryData() {
       const prodId = document.getElementById('calcProduct').value;
       const product = appData.products.find(p => p.id === prodId) || appData.products[0];
-      if (!product) return;
-
       const qty = Math.max(1, parseInt(document.getElementById('calcQty').value) || 1);
       let unitPrice = Number(product.basePrice);
 
@@ -770,11 +806,13 @@
         { label: `Base: ${product.name}`, amount: product.basePrice }
       ];
 
+      let size = null, bread = null, filling = null, decor = null;
+
       if (product.customizable) {
-        const size = appData.sizes.find(s => s.id === selectedSizeId) || appData.sizes[0];
-        const bread = appData.breads.find(b => b.id === document.getElementById('calcBread').value) || appData.breads[0];
-        const filling = appData.fillings.find(f => f.id === document.getElementById('calcFilling').value) || appData.fillings[0];
-        const decor = appData.decors.find(d => d.id === document.getElementById('calcDecor').value) || appData.decors[0];
+        size = appData.sizes.find(s => s.id === selectedSizeId) || appData.sizes[0];
+        bread = appData.breads.find(b => b.id === document.getElementById('calcBread').value) || appData.breads[0];
+        filling = appData.fillings.find(f => f.id === document.getElementById('calcFilling').value) || appData.fillings[0];
+        decor = appData.decors.find(d => d.id === document.getElementById('calcDecor').value) || appData.decors[0];
 
         if (size) {
           unitPrice += Number(size.extra);
@@ -790,11 +828,16 @@
         }
         if (decor && decor.extra > 0) {
           unitPrice += Number(decor.extra);
-          lines.push({ label: `Decoración especial`, amount: decor.extra });
+          lines.push({ label: `Decoración: ${decor.label}`, amount: decor.extra });
         }
       }
 
       const total = unitPrice * qty;
+      return { product, qty, lines, unitPrice, total, size, bread, filling, decor };
+    }
+
+    function updateLiveQuote() {
+      const { qty, lines, total } = getQuoteSummaryData();
 
       const breakdownEl = document.getElementById('priceBreakdown');
       breakdownEl.innerHTML = lines.map(item => `
@@ -816,37 +859,244 @@
       totalEl.classList.add('price-pop');
     }
 
-    document.getElementById('btnSendWhatsApp').addEventListener('click', () => {
-      const prodId = document.getElementById('calcProduct').value;
-      const product = appData.products.find(p => p.id === prodId) || appData.products[0];
-      const qty = Math.max(1, parseInt(document.getElementById('calcQty').value) || 1);
-      const date = document.getElementById('calcDate').value;
+    // =========================================================================
+    // GENERADOR DE TICKET EN IMAGEN PNG (CANVAS ESTILO BOUTIQUE)
+    // =========================================================================
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = text.split(' ');
+      const lines = [];
+      let currentLine = words[0] || '';
+      for (let i = 1; i < words.length; i++) {
+        const word = words[i];
+        const width = ctx.measureText(currentLine + ' ' + word).width;
+        if (width < maxWidth) {
+          currentLine += ' ' + word;
+        } else {
+          lines.push(currentLine);
+          currentLine = word;
+        }
+      }
+      if (currentLine) lines.push(currentLine);
+      return lines;
+    }
+
+    function drawAndDownloadTicket() {
+      const data = getQuoteSummaryData();
+      const clientName = document.getElementById('calcClientName').value.trim();
+      const dateVal = document.getElementById('calcDate').value;
       const notes = document.getElementById('calcNotes').value.trim();
-      const totalText = document.getElementById('liveTotalPrice').textContent;
 
-      let msg = `¡Hola *Exquisita Repostería Casera*! 🎂 Me gustaría hacer el siguiente pedido/cotización:\n\n`;
-      msg += `• *Producto:* ${product.name} (x${qty})\n`;
+      lastGeneratedFolio = 'ERC-' + Math.floor(1000 + Math.random() * 9000);
+      const todayStr = new Date().toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
 
-      if (product.customizable) {
-        const size = appData.sizes.find(s => s.id === selectedSizeId);
-        const bread = appData.breads.find(b => b.id === document.getElementById('calcBread').value);
-        const filling = appData.fillings.find(f => f.id === document.getElementById('calcFilling').value);
-        const decor = appData.decors.find(d => d.id === document.getElementById('calcDecor').value);
+      const canvas = document.createElement('canvas');
+      const W = 760;
+      // Calculamos altura dinámica según cantidad de líneas
+      const extraLinesCount = (clientName ? 1 : 0) + (dateVal ? 1 : 0) + (notes ? 2 : 0);
+      const H = 640 + (data.lines.length * 46) + (extraLinesCount * 36);
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
 
-        if (size) msg += `• *Tamaño:* ${size.label}\n`;
-        if (bread) msg += `• *Pan:* ${bread.name}\n`;
-        if (filling) msg += `• *Relleno:* ${filling.name}\n`;
-        if (decor) msg += `• *Decoración:* ${decor.label}\n`;
+      // Fondo crema elegante
+      ctx.fillStyle = '#FAF7F5';
+      ctx.fillRect(0, 0, W, H);
+
+      // Marco interior blanco tipo tarjeta boutique
+      const pad = 32;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, W - pad * 2, H - pad * 2, 28);
+      ctx.fill();
+      ctx.strokeStyle = '#E6D8CE';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Banda superior decorativa color chocolate
+      ctx.fillStyle = '#3E2723';
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, W - pad * 2, 16, [28, 28, 0, 0]);
+      ctx.fill();
+
+      let y = pad + 56;
+
+      // Intentar dibujar logo.jpg si cargó correctamente
+      const logoEl = document.getElementById('siteLogoImg');
+      if (logoEl && logoEl.complete && logoEl.naturalWidth > 0 && logoEl.style.display !== 'none') {
+        const logoH = 74;
+        const logoW = (logoEl.naturalWidth / logoEl.naturalHeight) * logoH;
+        ctx.drawImage(logoEl, (W - logoW) / 2, y - 20, logoW, logoH);
+        y += logoH + 14;
       }
 
-      if (date) msg += `• *Fecha deseada:* ${date}\n`;
-      if (notes) msg += `• *Notas / Temática:* ${notes}\n`;
-      msg += `\n💰 *Total estimado en web:* ${totalText} MXN\n¿Me confirman disponibilidad por favor?`;
+      // Título de la marca
+      ctx.fillStyle = '#3E2723';
+      ctx.font = 'bold 34px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Exquisita Repostería Casera', W / 2, y);
+      y += 28;
 
+      ctx.fillStyle = '#A97142';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('COMPROBANTE DE COTIZACIÓN Y PEDIDO', W / 2, y);
+      y += 34;
+
+      // Línea divisoria punteada
+      ctx.strokeStyle = '#E6D8CE';
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(pad + 36, y);
+      ctx.lineTo(W - pad - 36, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      y += 32;
+
+      // Folio y fecha de emisión
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#5D4037';
+      ctx.font = '600 15px sans-serif';
+      ctx.fillText(`Folio: ${lastGeneratedFolio}`, pad + 40, y);
+
+      ctx.textAlign = 'right';
+      ctx.fillText(`Fecha: ${todayStr}`, W - pad - 40, y);
+      y += 28;
+
+      if (clientName) {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#3E2723';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText(`Cliente: ${clientName}`, pad + 40, y);
+        y += 28;
+      }
+
+      if (dateVal) {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#A97142';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText(`Entrega deseada: ${dateVal}`, pad + 40, y);
+        y += 28;
+      }
+
+      y += 10;
+      // Encabezado de tabla de desglose
+      ctx.fillStyle = '#FAF7F5';
+      ctx.beginPath();
+      ctx.roundRect(pad + 36, y - 22, W - (pad + 36) * 2, 36, 10);
+      ctx.fill();
+
+      ctx.fillStyle = '#5D4037';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('CONCEPTO', pad + 50, y);
+      ctx.textAlign = 'right';
+      ctx.fillText('IMPORTE', W - pad - 50, y);
+      y += 36;
+
+      // Líneas del pedido
+      data.lines.forEach(item => {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#3E2723';
+        ctx.font = '500 16px sans-serif';
+        const wrapped = wrapCanvasText(ctx, item.label, 420);
+        ctx.fillText(wrapped[0], pad + 50, y);
+
+        ctx.textAlign = 'right';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText(item.amount === 0 ? 'Incluido' : `+${formatMXN(item.amount)}`, W - pad - 50, y);
+        y += 42;
+      });
+
+      if (data.qty > 1) {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#A97142';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText(`Cantidad solicitada`, pad + 50, y);
+        ctx.textAlign = 'right';
+        ctx.fillText(`× ${data.qty} unidades`, W - pad - 50, y);
+        y += 42;
+      }
+
+      if (notes) {
+        y += 6;
+        ctx.fillStyle = '#FAF7F5';
+        ctx.beginPath();
+        ctx.roundRect(pad + 36, y - 20, W - (pad + 36) * 2, 54, 12);
+        ctx.fill();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#5D4037';
+        ctx.font = 'italic 14px sans-serif';
+        ctx.fillText(`Notas / Temática: ${notes.slice(0, 62)}`, pad + 50, y + 10);
+        y += 58;
+      }
+
+      // Separador antes del total
+      y += 10;
+      ctx.strokeStyle = '#3E2723';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pad + 36, y);
+      ctx.lineTo(W - pad - 36, y);
+      ctx.stroke();
+      y += 44;
+
+      // Total grande
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#3E2723';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('TOTAL ESTIMADO', pad + 40, y);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#A97142';
+      ctx.font = 'bold 38px Georgia, serif';
+      ctx.fillText(`${formatMXN(data.total)} MXN`, W - pad - 40, y);
+      y += 46;
+
+      // Pie del ticket
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#5D4037';
+      ctx.font = '600 14px sans-serif';
+      ctx.fillText('WhatsApp de Pedidos: 228 603 2120', W / 2, y);
+      y += 22;
+      ctx.fillStyle = '#8D6E63';
+      ctx.font = '12px sans-serif';
+      ctx.fillText('Adjunta este ticket en WhatsApp para confirmar disponibilidad.', W / 2, y);
+
+      lastGeneratedTicketDataUrl = canvas.toDataURL('image/png');
+      document.getElementById('ticketPreviewImg').src = lastGeneratedTicketDataUrl;
+
+      // Descargar automáticamente el archivo PNG
+      triggerTicketDownload();
+
+      // Mostrar el modal con la vista previa y el botón directo a WhatsApp
+      document.getElementById('ticketModal').classList.remove('hidden');
+    }
+
+    function triggerTicketDownload() {
+      if (!lastGeneratedTicketDataUrl) return;
+      const link = document.createElement('a');
+      link.download = `Ticket-${lastGeneratedFolio || 'Pedido'}.png`;
+      link.href = lastGeneratedTicketDataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    document.getElementById('btnGenerateTicket').addEventListener('click', drawAndDownloadTicket);
+    document.getElementById('btnDownloadTicketAgain').addEventListener('click', triggerTicketDownload);
+    document.getElementById('btnCloseTicketModal').addEventListener('click', () => {
+      document.getElementById('ticketModal').classList.add('hidden');
+    });
+
+    // Abrir WhatsApp directamente con mensaje limpio pidiendo adjuntar el ticket
+    document.getElementById('btnGoWhatsAppWithTicket').addEventListener('click', () => {
+      const msg = `¡Hola Exquisita Repostería Casera! Aquí subo mi ticket de pedido (${lastGeneratedFolio}) para confirmar disponibilidad:`;
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
       window.open(url, '_blank');
     });
 
+    // =========================================================================
+    // MODO ADMINISTRADOR
+    // =========================================================================
     const loginModal = document.getElementById('adminLoginModal');
     const adminModal = document.getElementById('adminPanelModal');
 
