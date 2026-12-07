@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exquisita Repostería Casera | Pasteles y Postres Artesanales</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            purewhite: '#FFFFFF',
+            cream: '#FAF7F5',
+            sand: '#F3ECE7',
+            cocoa: '#3E2723',
+            mocha: '#5D4037',
+            caramel: '#C58B59',
+            carameldark: '#A97142',
+            blush: '#EBD8D0',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #3E2723;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+    }
+    .logo-blend {
+      mix-blend-mode: multiply;
+    }
+    .price-pop {
+      animation: popScale 0.25s ease-out;
+    }
+    @keyframes popScale {
+      0% { transform: scale(0.95); }
+      60% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FFFFFF; }
+    ::-webkit-scrollbar-thumb { background: #D7C6BC; border-radius: 99px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush selection:text-cocoa bg-white">
+
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- Logotipo en la raíz de GitHub: logo.jpg -->
+        <div class="bg-white flex items-center justify-center overflow-hidden">
+          <img
+            src="logo.jpg"
+            alt="Exquisita Repostería Casera"
+            class="h-14 sm:h-16 w-auto object-contain bg-white logo-blend transition-transform duration-300 group-hover:scale-105"
+            onerror="this.style.display='none'; document.getElementById('logoFallbackNav').classList.remove('hidden');"
+          />
+          <!-- Respaldo visual si aún no subes logo.jpg -->
+          <div id="logoFallbackNav" class="hidden w-11 h-11 rounded-full bg-cocoa text-white flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6 text-caramel" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 0c-1.5 0-2.5 1-2.5 2.2 0 .9.6 1.6 1.5 1.8h2c.9-.2 1.5-.9 1.5-1.8C14.5 7 13.5 6 12 6zm-7 8h14l-1.2 7H6.2L5 14zm-1 0c0-1.7 1.3-3 3-3h10c1.7 0 3 1.3 3 3H4z"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-cocoa block leading-none">Exquisita</span>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-carameldark font-semibold">Repostería Casera</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-mocha">
+        <a href="#catalogo" class="hover:text-cocoa transition">Catálogo</a>
+        <a href="#cotizador" class="hover:text-cocoa transition">Cotizador en Vivo</a>
+        <a href="#como-pedir" class="hover:text-cocoa transition">Cómo Pedir</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#cotizador" class="hidden sm:inline-flex items-center gap-2 bg-cocoa text-white text-sm font-semibold px-4 py-2.5 rounded-full hover:bg-mocha transition shadow-sm">
+          <span>Armar Pastel</span>
+        </a>
+        <button id="btnOpenAdmin" class="inline-flex items-center gap-1.5 border border-cocoa/20 bg-cream text-cocoa text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-full hover:bg-sand transition" title="Panel de Administrador">
+          <svg class="w-4 h-4 text-carameldark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (FONDO BLANCO PURO PARA INTEGRAR LOGO.JPG) -->
+  <section class="pt-28 pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 bg-white">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 md:gap-12 items-center">
+      <div class="md:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream border border-sand text-xs font-semibold text-mocha">
+          <span class="w-2 h-2 rounded-full bg-caramel"></span>
+          Hecho en casa sobre pedido • Xalapa, Ver.
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-cocoa leading-[1.08]">
+          El sabor artesanal de casa en cada <span class="italic text-carameldark font-semibold">rebanada.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-mocha/90 max-w-xl leading-relaxed">
+          Pasteles tres leches, pan de zanahoria, pays, cheesecakes y postres personalizados. Elige tu base, selecciona tu relleno favorito y calcula el precio de tu pedido al instante.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#cotizador" class="bg-cocoa text-white font-semibold px-7 py-4 rounded-full hover:bg-mocha transition shadow-md flex items-center gap-2">
+            <span>Cotizar mi Pastel Ahora</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#catalogo" class="bg-cream text-cocoa border border-sand font-semibold px-7 py-4 rounded-full hover:bg-sand transition">
+            Ver Catálogo
+          </a>
+        </div>
+        <div class="pt-4 flex flex-wrap items-center gap-6 text-xs sm:text-sm text-mocha">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-carameldark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span>Ingredientes frescos</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-carameldark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span>Diseños y temáticas a medida</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-carameldark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span>Pedido directo por WhatsApp</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 relative">
+        <div class="relative rounded-[2rem] overflow-hidden shadow-xl border-4 border-cream aspect-[4/5] bg-cream">
+          <img id="heroShowcaseImg" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="Pastel artesanal Exquisita Repostería Casera" class="w-full h-full object-cover" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-cocoa/90 via-cocoa/40 to-transparent p-6 text-white">
+            <span class="text-xs uppercase tracking-widest text-blush font-semibold">Especialidad de la casa</span>
+            <p class="font-display text-2xl font-bold mt-0.5">Pastel 3 Leches Personalizado</p>
+            <p class="text-xs text-white/85 mt-1">Con relleno a elegir: cajeta con nuez, fresas con crema, Milky Way y más.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN CATÁLOGO DINÁMICO -->
+  <section id="catalogo" class="py-16 md:py-24 px-4 sm:px-6 bg-cream/60 border-y border-sand">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-carameldark font-bold">Nuestras Creaciones</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa mt-1">Catálogo y Precios Base</h2>
+          <p class="text-mocha text-sm sm:text-base mt-2 max-w-xl">
+            Selecciona cualquier pastel o postre para cargarlo directamente en el cotizador y personalizar su tamaño, pan y relleno.
+          </p>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div id="categoryFilters" class="flex flex-wrap gap-2">
+          <button data-cat="Todos" class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cocoa text-white transition">Todos</button>
+          <button data-cat="Pasteles" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-mocha border border-sand hover:bg-sand/50 transition">Pasteles</button>
+          <button data-cat="Pays y Cheesecakes" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-mocha border border-sand hover:bg-sand/50 transition">Pays y Cheesecakes</button>
+          <button data-cat="Postres y Gelatina" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-mocha border border-sand hover:bg-sand/50 transition">Postres y Gelatina</button>
+          <button data-cat="Temporada" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-mocha border border-sand hover:bg-sand/50 transition">Temporada</button>
+        </div>
+      </div>
+
+      <!-- Grid de Productos -->
+      <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- COTIZADOR EN TIEMPO REAL -->
+  <section id="cotizador" class="py-16 md:py-24 px-4 sm:px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.2em] text-carameldark font-bold">Precio Transparente al Instante</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa mt-1">Arma y Cotiza tu Pedido</h2>
+        <p class="text-mocha text-sm sm:text-base mt-2">
+          El precio se actualiza automáticamente en tiempo real conforme eliges el producto base, tamaño, tipo de pan y relleno.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Formulario de Configuración -->
+        <div class="lg:col-span-7 bg-cream rounded-3xl p-6 sm:p-8 border border-sand shadow-sm space-y-6">
+          <!-- Paso 1: Producto Base -->
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">1. Elige el producto base</label>
+            <select id="calcProduct" class="w-full rounded-2xl border border-sand bg-white px-4 py-3.5 text-cocoa font-semibold focus:outline-none focus:border-caramel"></select>
+          </div>
+
+          <!-- Opciones dinámicas para Pasteles -->
+          <div id="cakeOptionsGroup" class="space-y-6">
+            <!-- Paso 2: Tamaño -->
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">2. Tamaño / Porciones aproximadas</label>
+              <div id="calcSizeOptions" class="grid sm:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- Paso 3: Tipo de Pan -->
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">3. Tipo de Pan</label>
+              <select id="calcBread" class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-cocoa font-medium focus:outline-none focus:border-caramel"></select>
+            </div>
+
+            <!-- Paso 4: Relleno -->
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">4. Relleno (actualiza el precio según sabor)</label>
+              <select id="calcFilling" class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-cocoa font-medium focus:outline-none focus:border-caramel"></select>
+            </div>
+
+            <!-- Paso 5: Decoración -->
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">5. Estilo de Decoración</label>
+              <select id="calcDecor" class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-cocoa font-medium focus:outline-none focus:border-caramel"></select>
+            </div>
+          </div>
+
+          <!-- Cantidad -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Cantidad</label>
+              <div class="flex items-center border border-sand rounded-2xl bg-white overflow-hidden">
+                <button type="button" id="btnQtyMinus" class="px-4 py-3 text-cocoa font-bold hover:bg-sand/50 transition">−</button>
+                <input type="number" id="calcQty" value="1" min="1" max="20" class="w-full text-center font-bold text-cocoa bg-transparent focus:outline-none" readonly />
+                <button type="button" id="btnQtyPlus" class="px-4 py-3 text-cocoa font-bold hover:bg-sand/50 transition">+</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Fecha deseada de entrega</label>
+              <input type="date" id="calcDate" class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-cocoa font-medium focus:outline-none focus:border-caramel" />
+            </div>
+          </div>
+
+          <!-- Notas / Temática -->
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-2">Temática, dedicatoria o notas especiales</label>
+            <textarea id="calcNotes" rows="2" placeholder="Ej. Temática de Stitch, que diga 'Felicidades Sofía', o sabor de gelatina..." class="w-full rounded-2xl border border-sand bg-white px-4 py-3 text-sm text-cocoa placeholder:text-mocha/50 focus:outline-none focus:border-caramel"></textarea>
+          </div>
+        </div>
+
+        <!-- Resumen de Ticket en Vivo -->
+        <div class="lg:col-span-5 bg-cocoa text-white rounded-3xl p-6 sm:p-8 shadow-xl lg:sticky lg:top-28">
+          <div class="flex items-center justify-between border-b border-white/15 pb-4">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-caramel font-bold">Cotización Estimada</span>
+              <h3 class="font-display text-2xl font-bold mt-0.5">Resumen de tu Pedido</h3>
+            </div>
+            <img id="summaryThumb" src="" alt="" class="w-14 h-14 rounded-2xl object-cover border border-white/20 bg-white" />
+          </div>
+
+          <!-- Desglose línea por línea -->
+          <div id="priceBreakdown" class="py-5 space-y-3 text-sm border-b border-white/15"></div>
+
+          <!-- Total Dinámico -->
+          <div class="py-5 flex items-baseline justify-between">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-white/75 block">Total Estimado</span>
+              <span class="text-[11px] text-white/60">Sujeto a confirmación de disponibilidad</span>
+            </div>
+            <div class="text-right">
+              <span id="liveTotalPrice" class="font-display text-4xl sm:text-5xl font-bold text-caramel">$0</span>
+              <span class="text-xs text-white/75 font-semibold ml-1">MXN</span>
+            </div>
+          </div>
+
+          <button id="btnSendWhatsApp" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-cocoa font-bold py-4 px-6 rounded-2xl transition shadow-lg flex items-center justify-center gap-2.5 text-base cursor-pointer">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            <span>Enviar Pedido por WhatsApp</span>
+          </button>
+          <p class="text-[11px] text-center text-white/70 mt-3">
+            Se abrirá WhatsApp (+52 228 603 2120) con todos los detalles de tu cotización listos para enviar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO PEDIR -->
+  <section id="como-pedir" class="py-16 px-4 sm:px-6 bg-cream border-t border-sand">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-[0.2em] text-carameldark font-bold">Proceso Sencillo</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-cocoa mt-1">¿Cómo hacer tu pedido?</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-3xl border border-sand shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-cocoa text-caramel font-display font-bold text-xl flex items-center justify-center mb-4">1</div>
+          <h3 class="font-display text-2xl font-bold text-cocoa mb-2">Personaliza en la web</h3>
+          <p class="text-sm text-mocha leading-relaxed">Elige tu pastel o postre, selecciona tamaño, pan y relleno y revisa el costo actualizado al momento.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-sand shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-cocoa text-caramel font-display font-bold text-xl flex items-center justify-center mb-4">2</div>
+          <h3 class="font-display text-2xl font-bold text-cocoa mb-2">Mándalo por WhatsApp</h3>
+          <p class="text-sm text-mocha leading-relaxed">Con un clic envías tu resumen directo a nuestro chat para confirmar fecha de entrega y detalles de diseño.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-sand shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-cocoa text-caramel font-display font-bold text-xl flex items-center justify-center mb-4">3</div>
+          <h3 class="font-display text-2xl font-bold text-cocoa mb-2">Recibe recién horneado</h3>
+          <p class="text-sm text-mocha leading-relaxed">Preparamos cada pedido de forma casera y fresca especialmente para tu evento o antojo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CON LOGOTIPO EN FONDO BLANCO -->
+  <footer class="bg-white text-cocoa py-12 px-4 sm:px-6 border-t border-sand">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <img
+          src="logo.jpg"
+          alt="Exquisita Repostería Casera"
+          class="h-16 w-auto object-contain bg-white logo-blend"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <p class="font-display text-2xl font-bold text-cocoa">Exquisita Repostería Casera</p>
+          <p class="text-xs text-mocha mt-1">Pedidos y cotizaciones al WhatsApp: +52 1 228 603 2120</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-mocha">
+        <button id="btnFooterAdmin" class="underline hover:text-cocoa font-medium transition">Acceso Administrador</button>
+        <span>•</span>
+        <span>© 2026 Exquisita Repostería Casera</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE ACCESO ADMINISTRADOR (PIN)                                   -->
+  <!-- ===================================================================== -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-cocoa/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 border border-sand shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-2xl font-bold text-cocoa">Modo Administrador</h3>
+        <button id="btnCloseLogin" class="text-mocha hover:text-cocoa p-1 text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-sm text-mocha">Ingresa el PIN para subir fotos nuevas, editar precios base o modificar costos de rellenos.</p>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-carameldark mb-1.5">PIN de acceso (Demo: 1234)</label>
+        <input type="password" id="adminPinInput" maxlength="8" placeholder="••••" class="w-full rounded-2xl border border-sand bg-cream px-4 py-3 text-center text-xl tracking-[0.4em] font-bold text-cocoa focus:outline-none focus:border-caramel" />
+        <p id="adminPinError" class="text-xs text-red-600 font-semibold mt-1.5 hidden">PIN incorrecto. Intenta con 1234.</p>
+      </div>
+      <button id="btnConfirmPin" class="w-full bg-cocoa text-white font-semibold py-3.5 rounded-2xl hover:bg-mocha transition">Entrar al Panel</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL DE ADMINISTRADOR COMPLETO (DRAWER / MODAL)                      -->
+  <!-- ===================================================================== -->
+  <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-cocoa/70 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-screen px-3 sm:px-6 py-6 flex justify-center">
+      <div class="bg-white rounded-3xl max-w-5xl w-full border border-sand shadow-2xl overflow-hidden flex flex-col">
+        <!-- Header del Admin -->
+        <div class="bg-cocoa text-white px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-widest text-caramel font-bold">Panel de Control</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">Administrador de Catálogo y Precios</h2>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button id="btnResetDemo" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-full transition" title="Restaurar datos originales">Restaurar fábrica</button>
+            <button id="btnCloseAdminPanel" class="bg-caramel hover:bg-carameldark text-white text-sm font-semibold px-4 py-2 rounded-full transition">Guardar y Salir</button>
+          </div>
+        </div>
+
+        <!-- Tabs del Admin -->
+        <div class="bg-cream border-b border-sand px-6 flex gap-6 text-sm font-semibold">
+          <button data-tab="tabProducts" class="admin-tab py-3.5 border-b-2 border-cocoa text-cocoa">1. Pasteles y Fotos (Precios Base)</button>
+          <button data-tab="tabModifiers" class="admin-tab py-3.5 border-b-2 border-transparent text-mocha hover:text-cocoa">2. Precios de Rellenos, Pan y Tamaños</button>
+        </div>
+
+        <!-- Contenido Tab 1: Productos -->
+        <div id="tabProducts" class="p-6 space-y-8">
+          <!-- Formulario Agregar / Editar Pastel -->
+          <form id="adminProductForm" class="bg-cream p-5 sm:p-6 rounded-2xl border border-sand space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="formProductTitle" class="font-display text-2xl font-bold text-cocoa">Agregar Nuevo Pastel / Postre</h3>
+              <button type="button" id="btnCancelEdit" class="hidden text-xs font-semibold text-carameldark underline">Cancelar edición</button>
+            </div>
+            <input type="hidden" id="editProductId" value="" />
+
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-mocha mb-1">Nombre del producto *</label>
+                <input type="text" id="prodName" required placeholder="Ej. Pastel 3 Leches Durazno" class="w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-sm text-cocoa focus:outline-none focus:border-caramel" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-mocha mb-1">Categoría *</label>
+                <select id="prodCategory" class="w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-sm text-cocoa focus:outline-none focus:border-caramel">
+                  <option value="Pasteles">Pasteles (Personalizable)</option>
+                  <option value="Pays y Cheesecakes">Pays y Cheesecakes</option>
+                  <option value="Postres y Gelatina">Postres y Gelatina</option>
+                  <option value="Temporada">Temporada</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-mocha mb-1">Precio Base ($ MXN) *</label>
+                <input type="number" id="prodBasePrice" required min="1" step="5" placeholder="320" class="w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-sm text-cocoa font-bold focus:outline-none focus:border-caramel" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 items-center">
+              <div>
+                <label class="block text-xs font-bold text-mocha mb-1">Subir fotografía desde dispositivo</label>
+                <input type="file" id="prodImageFile" accept="image/*" class="w-full text-xs text-mocha file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-cocoa file:text-white hover:file:bg-mocha cursor-pointer" />
+                <p class="text-[11px] text-mocha/75 mt-1">O pega una URL de imagen abajo:</p>
+                <input type="text" id="prodImageUrl" placeholder="https://..." class="w-full mt-1 rounded-xl border border-sand bg-white px-3.5 py-2 text-xs text-cocoa focus:outline-none focus:border-caramel" />
+              </div>
+              <div class="flex items-center gap-4">
+                <img id="prodImagePreview" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=300&q=80" alt="Vista previa" class="w-20 h-20 rounded-2xl object-cover border border-sand bg-white shrink-0" />
+                <div class="w-full">
+                  <label class="block text-xs font-bold text-mocha mb-1">Descripción corta</label>
+                  <textarea id="prodDesc" rows="2" placeholder="Describe el pan, cobertura o presentación..." class="w-full rounded-xl border border-sand bg-white px-3.5 py-2 text-xs text-cocoa focus:outline-none focus:border-caramel"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-cocoa cursor-pointer">
+                <input type="checkbox" id="prodCustomizable" checked class="rounded text-cocoa focus:ring-caramel" />
+                <span>Permitir elegir tamaño, pan y relleno en el cotizador</span>
+              </label>
+              <button type="submit" class="bg-cocoa text-white text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-mocha transition shadow-sm">
+                Guardar Producto
+              </button>
+            </div>
+          </form>
+
+          <!-- Lista de Productos Existentes -->
+          <div>
+            <h3 class="font-display text-2xl font-bold text-cocoa mb-4">Productos Activos en la Página</h3>
+            <div id="adminProductList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+
+        <!-- Contenido Tab 2: Modificadores (Rellenos, Pan, Tamaños) -->
+        <div id="tabModifiers" class="p-6 hidden space-y-8">
+          <p class="text-sm text-mocha bg-cream p-4 rounded-2xl border border-sand">
+            Aquí defines cuánto dinero extra se suma automáticamente al <strong>precio base</strong> cuando el cliente elige un tipo de pan, un relleno premium (como nuez de macadamia o Milky Way) o un tamaño más grande.
+          </p>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <!-- Rellenos -->
+            <div class="bg-cream p-5 rounded-2xl border border-sand space-y-4">
+              <h4 class="font-display text-xl font-bold text-cocoa">Rellenos (+$ MXN)</h4>
+              <div id="adminFillingsList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+              <div class="pt-2 border-t border-sand flex gap-2">
+                <input type="text" id="newFillingName" placeholder="Nuevo relleno..." class="w-full rounded-xl border border-sand bg-white px-3 py-2 text-xs" />
+                <input type="number" id="newFillingPrice" placeholder="$" class="w-20 rounded-xl border border-sand bg-white px-2.5 py-2 text-xs font-bold" />
+                <button type="button" id="btnAddFilling" class="bg-cocoa text-white text-xs font-bold px-3 rounded-xl hover:bg-mocha">+</button>
+              </div>
+            </div>
+
+            <!-- Tipos de Pan -->
+            <div class="bg-cream p-5 rounded-2xl border border-sand space-y-4">
+              <h4 class="font-display text-xl font-bold text-cocoa">Tipos de Pan (+$ MXN)</h4>
+              <div id="adminBreadsList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+              <div class="pt-2 border-t border-sand flex gap-2">
+                <input type="text" id="newBreadName" placeholder="Nuevo pan..." class="w-full rounded-xl border border-sand bg-white px-3 py-2 text-xs" />
+                <input type="number" id="newBreadPrice" placeholder="$" class="w-20 rounded-xl border border-sand bg-white px-2.5 py-2 text-xs font-bold" />
+                <button type="button" id="btnAddBread" class="bg-cocoa text-white text-xs font-bold px-3 rounded-xl hover:bg-mocha">+</button>
+              </div>
+            </div>
+
+            <!-- Tamaños -->
+            <div class="bg-cream p-5 rounded-2xl border border-sand space-y-4">
+              <h4 class="font-display text-xl font-bold text-cocoa">Tamaños / Porciones (+$ MXN)</h4>
+              <div id="adminSizesList" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DE DATOS, COTIZADOR EN TIEMPO REAL Y ADMINISTRADOR             -->
+  <!-- ===================================================================== -->
+  <script>
+    const WHATSAPP_NUMBER = '5212286032120';
+    const ADMIN_PIN = '1234';
+    const STORAGE_KEY = 'exquisita_reposteria_data_v1';
+
+    const DEFAULT_DATA = {
+      products: [
+        {
+          id: 'p1',
+          name: 'Pastel 3 Leches Clásico',
+          category: 'Pasteles',
+          basePrice: 320,
+          customizable: true,
+          description: 'Esponjoso pan bañado en nuestra receta casera de tres leches con betún suave y relleno a elegir.',
+          image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p2',
+          name: 'Pan de Zanahoria con Queso Crema',
+          category: 'Pasteles',
+          basePrice: 360,
+          customizable: true,
+          description: 'Pan húmedo de zanahoria especiada con cobertura de queso crema Philadelphia y nuez troceada.',
+          image: 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p3',
+          name: 'Pastel Beso de Ángel',
+          category: 'Pasteles',
+          basePrice: 390,
+          customizable: true,
+          description: 'Pan de vainilla o chocolate en 3 leches con un cremoso relleno de flan napolitano casero.',
+          image: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p4',
+          name: 'Pay Casero (Mango, Queso o Zarzamora)',
+          category: 'Pays y Cheesecakes',
+          basePrice: 240,
+          customizable: false,
+          description: 'Base crujiente de galleta con relleno cremoso disponible en queso, mango, guayaba o zarzamora.',
+          image: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p5',
+          name: 'Cheesecake de Maracuyá con Chocolate',
+          category: 'Pays y Cheesecakes',
+          basePrice: 340,
+          customizable: false,
+          description: 'Textura aterciopelada de queso crema con toque tropical de maracuyá y ganache de chocolate.',
+          image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p6',
+          name: 'Chocoflan / Flan Napolitano',
+          category: 'Postres y Gelatina',
+          basePrice: 280,
+          customizable: false,
+          description: 'El clásico pastel imposible con pan de chocolate húmedo y flan caramelizado.',
+          image: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p7',
+          name: 'Gelatina de Rompope o Sabores',
+          category: 'Postres y Gelatina',
+          basePrice: 180,
+          customizable: false,
+          description: 'Gelatina cremosa de rompope decorada o del sabor especial que nos solicites.',
+          image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p8',
+          name: 'Docena de Cupcakes Decorados',
+          category: 'Postres y Gelatina',
+          basePrice: 220,
+          customizable: false,
+          description: '12 cupcakes de vainilla o chocolate con betún artesanal y temática a elegir.',
+          image: 'https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p9',
+          name: 'Chiles en Nogada (Especial Temporada)',
+          category: 'Temporada',
+          basePrice: 165,
+          customizable: false,
+          description: 'Receta tradicional casera bañada en nogada de nuez de Castilla y granada fresca (por pieza).',
+          image: 'https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=800&q=80'
+        }
+      ],
+      sizes: [
+        { id: 's1', label: 'Chico (10-12 pers.)', extra: 0 },
+        { id: 's2', label: 'Mediano (20 pers.)', extra: 150 },
+        { id: 's3', label: 'Grande (30 pers.)', extra: 310 }
+      ],
+      breads: [
+        { id: 'b1', name: 'Pan Vainilla Clásico', extra: 0 },
+        { id: 'b2', name: 'Pan Chocolate Seco', extra: 15 },
+        { id: 'b3', name: 'Pan Vainilla 3 Leches', extra: 35 },
+        { id: 'b4', name: 'Pan Chocolate 3 Leches', extra: 45 },
+        { id: 'b5', name: 'Pan de Zanahoria Especiado', extra: 55 }
+      ],
+      fillings: [
+        { id: 'f1', name: 'Mermelada de Fresa', extra: 0 },
+        { id: 'f2', name: 'Mermelada de Zarzamora', extra: 0 },
+        { id: 'f3', name: 'Durazno o Chabacano', extra: 20 },
+        { id: 'f4', name: 'Cajeta Casera', extra: 25 },
+        { id: 'f5', name: 'Chocolate Cremoso', extra: 30 },
+        { id: 'f6', name: 'Fresas con Crema Natural', extra: 45 },
+        { id: 'f7', name: 'Coco con Piña', extra: 40 },
+        { id: 'f8', name: 'Cajeta con Nuez', extra: 55 },
+        { id: 'f9', name: 'Milky Way', extra: 75 },
+        { id: 'f10', name: 'Nuez de Macadamia Premium', extra: 110 }
+      ],
+      decors: [
+        { id: 'd1', label: 'Betún clásico artesanal', extra: 0 },
+        { id: 'd2', label: 'Con fruta fresca encima (fresas/durazno)', extra: 45 },
+        { id: 'd3', label: 'Diseño temático personalizado (Stitch, Minions, etc.)', extra: 90 }
+      ]
+    };
+
+    let appData = loadAppData();
+    let activeCategory = 'Todos';
+    let selectedSizeId = appData.sizes[0].id;
+
+    function loadAppData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) { console.warn('Error leyendo localStorage', e); }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveAppData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        alert('La imagen es muy pesada para guardarse en memoria local. Intenta con una foto más ligera.');
+      }
+    }
+
+    function formatMXN(num) {
+      return '$' + Number(num).toLocaleString('es-MX');
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('productGrid');
+      const filtered = activeCategory === 'Todos'
+        ? appData.products
+        : appData.products.filter(p => p.category === activeCategory);
+
+      if (appData.products.length > 0) {
+        document.getElementById('heroShowcaseImg').src = appData.products[0].image;
+      }
+
+      grid.innerHTML = filtered.map(prod => `
+        <article class="bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-md transition flex flex-col group">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand/30">
+            <img src="${prod.image}" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-cocoa text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+              ${prod.category}
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-display text-2xl font-bold text-cocoa leading-tight">${prod.name}</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-mocha mt-2 leading-relaxed">${prod.description || ''}</p>
+            </div>
+            <div class="pt-4 border-t border-sand flex items-center justify-between">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-mocha block">Precio base</span>
+                <span class="font-display text-2xl font-bold text-cocoa">${formatMXN(prod.basePrice)} <small class="text-xs font-sans font-normal text-mocha">MXN</small></span>
+              </div>
+              <button onclick="selectProductForQuote('${prod.id}')" class="bg-cocoa hover:bg-mocha text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full transition flex items-center gap-1.5 cursor-pointer">
+                <span>${prod.customizable ? 'Personalizar' : 'Cotizar'}</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function selectProductForQuote(productId) {
+      const select = document.getElementById('calcProduct');
+      select.value = productId;
+      handleProductChange();
+      document.getElementById('cotizador').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function populateCalculatorOptions() {
+      const prodSelect = document.getElementById('calcProduct');
+      const currentVal = prodSelect.value;
+      prodSelect.innerHTML = appData.products.map(p =>
+        `<option value="${p.id}">${p.name} — Base ${formatMXN(p.basePrice)}</option>`
+      ).join('');
+      if (currentVal && appData.products.some(p => p.id === currentVal)) {
+        prodSelect.value = currentVal;
+      }
+
+      const sizeContainer = document.getElementById('calcSizeOptions');
+      if (!appData.sizes.some(s => s.id === selectedSizeId)) {
+        selectedSizeId = appData.sizes[0]?.id || '';
+      }
+      sizeContainer.innerHTML = appData.sizes.map(s => {
+        const isSelected = s.id === selectedSizeId;
+        return `
+          <button type="button" onclick="selectSize('${s.id}')" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${isSelected ? 'border-cocoa bg-cocoa text-white shadow-sm' : 'border-sand bg-white text-cocoa hover:bg-sand/40'}">
+            <span class="block text-xs font-bold">${s.label}</span>
+            <span class="block text-[11px] mt-0.5 ${isSelected ? 'text-caramel' : 'text-mocha'}">
+              ${s.extra === 0 ? 'Incluido en base' : '+' + formatMXN(s.extra)}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const breadSelect = document.getElementById('calcBread');
+      breadSelect.innerHTML = appData.breads.map(b =>
+        `<option value="${b.id}">${b.name} ${b.extra > 0 ? '(+' + formatMXN(b.extra) + ')' : '(Incluido)'}</option>`
+      ).join('');
+
+      const fillingSelect = document.getElementById('calcFilling');
+      fillingSelect.innerHTML = appData.fillings.map(f =>
+        `<option value="${f.id}">${f.name} ${f.extra > 0 ? '(+' + formatMXN(f.extra) + ')' : '(Incluido)'}</option>`
+      ).join('');
+
+      const decorSelect = document.getElementById('calcDecor');
+      decorSelect.innerHTML = appData.decors.map(d =>
+        `<option value="${d.id}">${d.label} ${d.extra > 0 ? '(+' + formatMXN(d.extra) + ')' : ''}</option>`
+      ).join('');
+
+      handleProductChange();
+    }
+
+    function selectSize(sizeId) {
+      selectedSizeId = sizeId;
+      populateCalculatorOptions();
+    }
+
+    function handleProductChange() {
+      const prodId = document.getElementById('calcProduct').value;
+      const product = appData.products.find(p => p.id === prodId) || appData.products[0];
+      if (!product) return;
+
+      const cakeGroup = document.getElementById('cakeOptionsGroup');
+      cakeGroup.style.display = product.customizable ? 'block' : 'none';
+      document.getElementById('summaryThumb').src = product.image;
+
+      updateLiveQuote();
+    }
+
+    function updateLiveQuote() {
+      const prodId = document.getElementById('calcProduct').value;
+      const product = appData.products.find(p => p.id === prodId) || appData.products[0];
+      if (!product) return;
+
+      const qty = Math.max(1, parseInt(document.getElementById('calcQty').value) || 1);
+      let unitPrice = Number(product.basePrice);
+
+      const lines = [
+        { label: `Base: ${product.name}`, amount: product.basePrice }
+      ];
+
+      if (product.customizable) {
+        const size = appData.sizes.find(s => s.id === selectedSizeId) || appData.sizes[0];
+        const bread = appData.breads.find(b => b.id === document.getElementById('calcBread').value) || appData.breads[0];
+        const filling = appData.fillings.find(f => f.id === document.getElementById('calcFilling').value) || appData.fillings[0];
+        const decor = appData.decors.find(d => d.id === document.getElementById('calcDecor').value) || appData.decors[0];
+
+        if (size) {
+          unitPrice += Number(size.extra);
+          lines.push({ label: `Tamaño: ${size.label}`, amount: size.extra });
+        }
+        if (bread) {
+          unitPrice += Number(bread.extra);
+          lines.push({ label: `Pan: ${bread.name}`, amount: bread.extra });
+        }
+        if (filling) {
+          unitPrice += Number(filling.extra);
+          lines.push({ label: `Relleno: ${filling.name}`, amount: filling.extra });
+        }
+        if (decor && decor.extra > 0) {
+          unitPrice += Number(decor.extra);
+          lines.push({ label: `Decoración especial`, amount: decor.extra });
+        }
+      }
+
+      const total = unitPrice * qty;
+
+      const breakdownEl = document.getElementById('priceBreakdown');
+      breakdownEl.innerHTML = lines.map(item => `
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-white/85">${item.label}</span>
+          <span class="font-semibold text-white shrink-0">${item.amount === 0 ? 'Incluido' : '+' + formatMXN(item.amount)}</span>
+        </div>
+      `).join('') + (qty > 1 ? `
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10 text-caramel font-semibold">
+          <span>Cantidad seleccionada</span>
+          <span>× ${qty} unidades</span>
+        </div>
+      ` : '');
+
+      const totalEl = document.getElementById('liveTotalPrice');
+      totalEl.textContent = formatMXN(total);
+      totalEl.classList.remove('price-pop');
+      void totalEl.offsetWidth;
+      totalEl.classList.add('price-pop');
+    }
+
+    document.getElementById('btnSendWhatsApp').addEventListener('click', () => {
+      const prodId = document.getElementById('calcProduct').value;
+      const product = appData.products.find(p => p.id === prodId) || appData.products[0];
+      const qty = Math.max(1, parseInt(document.getElementById('calcQty').value) || 1);
+      const date = document.getElementById('calcDate').value;
+      const notes = document.getElementById('calcNotes').value.trim();
+      const totalText = document.getElementById('liveTotalPrice').textContent;
+
+      let msg = `¡Hola *Exquisita Repostería Casera*! 🎂 Me gustaría hacer el siguiente pedido/cotización:\n\n`;
+      msg += `• *Producto:* ${product.name} (x${qty})\n`;
+
+      if (product.customizable) {
+        const size = appData.sizes.find(s => s.id === selectedSizeId);
+        const bread = appData.breads.find(b => b.id === document.getElementById('calcBread').value);
+        const filling = appData.fillings.find(f => f.id === document.getElementById('calcFilling').value);
+        const decor = appData.decors.find(d => d.id === document.getElementById('calcDecor').value);
+
+        if (size) msg += `• *Tamaño:* ${size.label}\n`;
+        if (bread) msg += `• *Pan:* ${bread.name}\n`;
+        if (filling) msg += `• *Relleno:* ${filling.name}\n`;
+        if (decor) msg += `• *Decoración:* ${decor.label}\n`;
+      }
+
+      if (date) msg += `• *Fecha deseada:* ${date}\n`;
+      if (notes) msg += `• *Notas / Temática:* ${notes}\n`;
+      msg += `\n💰 *Total estimado en web:* ${totalText} MXN\n¿Me confirman disponibilidad por favor?`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    });
+
+    const loginModal = document.getElementById('adminLoginModal');
+    const adminModal = document.getElementById('adminPanelModal');
+
+    function openAdminAuth() {
+      document.getElementById('adminPinInput').value = '';
+      document.getElementById('adminPinError').classList.add('hidden');
+      loginModal.classList.remove('hidden');
+      setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
+    }
+
+    document.getElementById('btnOpenAdmin').addEventListener('click', openAdminAuth);
+    document.getElementById('btnFooterAdmin').addEventListener('click', openAdminAuth);
+    document.getElementById('btnCloseLogin').addEventListener('click', () => loginModal.classList.add('hidden'));
+
+    document.getElementById('btnConfirmPin').addEventListener('click', verifyPin);
+    document.getElementById('adminPinInput').addEventListener('keyup', (e) => {
+      if (e.key === 'Enter') verifyPin();
+    });
+
+    function verifyPin() {
+      const val = document.getElementById('adminPinInput').value.trim();
+      if (val === ADMIN_PIN) {
+        loginModal.classList.add('hidden');
+        openAdminPanel();
+      } else {
+        document.getElementById('adminPinError').classList.remove('hidden');
+      }
+    }
+
+    function openAdminPanel() {
+      renderAdminProducts();
+      renderAdminModifiers();
+      adminModal.classList.remove('hidden');
+    }
+
+    document.getElementById('btnCloseAdminPanel').addEventListener('click', () => {
+      adminModal.classList.add('hidden');
+      renderCatalog();
+      populateCalculatorOptions();
+    });
+
+    document.querySelectorAll('.admin-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab').forEach(b => {
+          b.classList.remove('border-cocoa', 'text-cocoa');
+          b.classList.add('border-transparent', 'text-mocha');
+        });
+        btn.classList.add('border-cocoa', 'text-cocoa');
+        btn.classList.remove('border-transparent', 'text-mocha');
+
+        document.getElementById('tabProducts').classList.add('hidden');
+        document.getElementById('tabModifiers').classList.add('hidden');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('prodImageFile').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxW = 700;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          document.getElementById('prodImagePreview').src = compressedDataUrl;
+          document.getElementById('prodImageUrl').value = compressedDataUrl;
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('prodImageUrl').addEventListener('input', function () {
+      if (this.value.trim()) {
+        document.getElementById('prodImagePreview').src = this.value.trim();
+      }
+    });
+
+    document.getElementById('adminProductForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const editId = document.getElementById('editProductId').value;
+      const name = document.getElementById('prodName').value.trim();
+      const category = document.getElementById('prodCategory').value;
+      const basePrice = parseFloat(document.getElementById('prodBasePrice').value) || 0;
+      const description = document.getElementById('prodDesc').value.trim();
+      const customizable = document.getElementById('prodCustomizable').checked;
+      const image = document.getElementById('prodImageUrl').value.trim() || document.getElementById('prodImagePreview').src;
+
+      if (editId) {
+        const idx = appData.products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          appData.products[idx] = { ...appData.products[idx], name, category, basePrice, description, customizable, image };
+        }
+      } else {
+        appData.products.unshift({
+          id: 'p_' + Date.now(),
+          name,
+          category,
+          basePrice,
+          description,
+          customizable,
+          image
+        });
+      }
+
+      saveAppData();
+      resetProductForm();
+      renderAdminProducts();
+      renderCatalog();
+      populateCalculatorOptions();
+    });
+
+    function editProduct(id) {
+      const prod = appData.products.find(p => p.id === id);
+      if (!prod) return;
+      document.getElementById('editProductId').value = prod.id;
+      document.getElementById('prodName').value = prod.name;
+      document.getElementById('prodCategory').value = prod.category;
+      document.getElementById('prodBasePrice').value = prod.basePrice;
+      document.getElementById('prodDesc').value = prod.description || '';
+      document.getElementById('prodCustomizable').checked = prod.customizable;
+      document.getElementById('prodImageUrl').value = prod.image;
+      document.getElementById('prodImagePreview').src = prod.image;
+
+      document.getElementById('formProductTitle').textContent = 'Editando: ' + prod.name;
+      document.getElementById('btnCancelEdit').classList.remove('hidden');
+      document.getElementById('adminProductForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deleteProduct(id) {
+      if (appData.products.length <= 1) {
+        alert('Debe quedar al menos un producto en el catálogo.');
+        return;
+      }
+      if (!confirm('¿Eliminar este producto del catálogo?')) return;
+      appData.products = appData.products.filter(p => p.id !== id);
+      saveAppData();
+      renderAdminProducts();
+      renderCatalog();
+      populateCalculatorOptions();
+    }
+
+    function resetProductForm() {
+      document.getElementById('adminProductForm').reset();
+      document.getElementById('editProductId').value = '';
+      document.getElementById('prodImagePreview').src = 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=300&q=80';
+      document.getElementById('formProductTitle').textContent = 'Agregar Nuevo Pastel / Postre';
+      document.getElementById('btnCancelEdit').classList.add('hidden');
+    }
+
+    document.getElementById('btnCancelEdit').addEventListener('click', resetProductForm);
+
+    function renderAdminProducts() {
+      const list = document.getElementById('adminProductList');
+      list.innerHTML = appData.products.map(p => `
+        <div class="bg-cream p-4 rounded-2xl border border-sand flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="${p.image}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover border border-sand bg-white shrink-0" />
+            <div class="min-w-0">
+              <span class="text-[10px] uppercase tracking-wider font-bold text-carameldark block">${p.category}</span>
+              <h4 class="font-bold text-sm text-cocoa truncate">${p.name}</h4>
+              <span class="text-sm font-display font-bold text-cocoa">Base: ${formatMXN(p.basePrice)}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-sand">
+            <button type="button" onclick="editProduct('${p.id}')" class="flex-1 bg-white border border-sand hover:bg-sand/50 text-cocoa text-xs font-semibold py-2 rounded-xl transition">Editar Foto / Precio</button>
+            <button type="button" onclick="deleteProduct('${p.id}')" class="px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold rounded-xl transition">Borrar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminModifiers() {
+      document.getElementById('adminFillingsList').innerHTML = appData.fillings.map((f, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-sand">
+          <span class="text-xs font-medium text-cocoa truncate flex-1">${f.name}</span>
+          <div class="flex items-center gap-1">
+            <span class="text-xs text-mocha">+$</span>
+            <input type="number" value="${f.extra}" onchange="updateModifierPrice('fillings', ${idx}, this.value)" class="w-16 rounded-lg border border-sand bg-cream px-2 py-1 text-xs font-bold text-right text-cocoa" />
+            <button type="button" onclick="removeModifier('fillings', ${idx})" class="text-red-500 hover:text-red-700 px-1 text-sm font-bold">&times;</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('adminBreadsList').innerHTML = appData.breads.map((b, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-sand">
+          <span class="text-xs font-medium text-cocoa truncate flex-1">${b.name}</span>
+          <div class="flex items-center gap-1">
+            <span class="text-xs text-mocha">+$</span>
+            <input type="number" value="${b.extra}" onchange="updateModifierPrice('breads', ${idx}, this.value)" class="w-16 rounded-lg border border-sand bg-cream px-2 py-1 text-xs font-bold text-right text-cocoa" />
+            <button type="button" onclick="removeModifier('breads', ${idx})" class="text-red-500 hover:text-red-700 px-1 text-sm font-bold">&times;</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('adminSizesList').innerHTML = appData.sizes.map((s, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-sand">
+          <span class="text-xs font-medium text-cocoa truncate flex-1">${s.label}</span>
+          <div class="flex items-center gap-1">
+            <span class="text-xs text-mocha">+$</span>
+            <input type="number" value="${s.extra}" onchange="updateModifierPrice('sizes', ${idx}, this.value)" class="w-16 rounded-lg border border-sand bg-cream px-2 py-1 text-xs font-bold text-right text-cocoa" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateModifierPrice(type, index, newVal) {
+      appData[type][index].extra = Math.max(0, parseFloat(newVal) || 0);
+      saveAppData();
+      populateCalculatorOptions();
+    }
+
+    function removeModifier(type, index) {
+      if (appData[type].length <= 1) return;
+      appData[type].splice(index, 1);
+      saveAppData();
+      renderAdminModifiers();
+      populateCalculatorOptions();
+    }
+
+    document.getElementById('btnAddFilling').addEventListener('click', () => {
+      const name = document.getElementById('newFillingName').value.trim();
+      const extra = Math.max(0, parseFloat(document.getElementById('newFillingPrice').value) || 0);
+      if (!name) return;
+      appData.fillings.push({ id: 'f_' + Date.now(), name, extra });
+      document.getElementById('newFillingName').value = '';
+      document.getElementById('newFillingPrice').value = '';
+      saveAppData();
+      renderAdminModifiers();
+      populateCalculatorOptions();
+    });
+
+    document.getElementById('btnAddBread').addEventListener('click', () => {
+      const name = document.getElementById('newBreadName').value.trim();
+      const extra = Math.max(0, parseFloat(document.getElementById('newBreadPrice').value) || 0);
+      if (!name) return;
+      appData.breads.push({ id: 'b_' + Date.now(), name, extra });
+      document.getElementById('newBreadName').value = '';
+      document.getElementById('newBreadPrice').value = '';
+      saveAppData();
+      renderAdminModifiers();
+      populateCalculatorOptions();
+    });
+
+    document.getElementById('btnResetDemo').addEventListener('click', () => {
+      if (!confirm('¿Restaurar los productos y precios originales?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      renderAdminProducts();
+      renderAdminModifiers();
+      renderCatalog();
+      populateCalculatorOptions();
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.classList.remove('bg-cocoa', 'text-white');
+          b.classList.add('bg-white', 'text-mocha');
+        });
+        btn.classList.add('bg-cocoa', 'text-white');
+        btn.classList.remove('bg-white', 'text-mocha');
+        activeCategory = btn.dataset.cat;
+        renderCatalog();
+      });
+    });
+
+    document.getElementById('calcProduct').addEventListener('change', handleProductChange);
+    document.getElementById('calcBread').addEventListener('change', updateLiveQuote);
+    document.getElementById('calcFilling').addEventListener('change', updateLiveQuote);
+    document.getElementById('calcDecor').addEventListener('change', updateLiveQuote);
+
+    document.getElementById('btnQtyMinus').addEventListener('click', () => {
+      const input = document.getElementById('calcQty');
+      if (parseInt(input.value) > 1) {
+        input.value = parseInt(input.value) - 1;
+        updateLiveQuote();
+      }
+    });
+
+    document.getElementById('btnQtyPlus').addEventListener('click', () => {
+      const input = document.getElementById('calcQty');
+      input.value = parseInt(input.value) + 1;
+      updateLiveQuote();
+    });
+
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 2);
+    document.getElementById('calcDate').min = tomorrow.toISOString().split('T')[0];
+
+    renderCatalog();
+    populateCalculatorOptions();
+  </script>
+</body>
+</html>
