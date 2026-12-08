@@ -146,7 +146,7 @@
     </div>
   </section>
 
-  <!-- SECCIÓN CATÁLOGO DINÁMICO (AL TOCAR ABRE DIRECTO SIN SCROLL) -->
+  <!-- SECCIÓN CATÁLOGO DINÁMICO -->
   <section id="catalogo" class="py-10 md:py-16 px-4 sm:px-6 bg-cream/60 border-y border-sand">
     <div class="max-w-6xl mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
@@ -258,12 +258,11 @@
   </a>
 
   <!-- ===================================================================== -->
-  <!-- MODAL PERSONALIZADOR INSTANTÁNEO (SIN SCROLL NI BARRIDO EN PANTALLA)  -->
+  <!-- MODAL PERSONALIZADOR INSTANTÁNEO                                      -->
   <!-- ===================================================================== -->
   <div id="customizerModal" class="fixed inset-0 z-50 hidden bg-cocoa/75 backdrop-blur-xs overflow-y-auto">
     <div class="min-h-screen px-3 sm:px-6 py-4 sm:py-8 flex items-start sm:items-center justify-center">
       <div class="bg-white rounded-3xl max-w-4xl w-full border border-sand shadow-2xl overflow-hidden my-auto">
-        <!-- Barra superior del personalizador -->
         <div class="bg-cocoa text-white px-5 sm:px-7 py-4 flex items-center justify-between gap-3 sticky top-0 z-10">
           <div class="flex items-center gap-3 min-w-0">
             <img id="summaryThumb" src="" alt="" class="w-11 h-11 rounded-xl object-cover border border-white/20 bg-white shrink-0" />
@@ -278,7 +277,6 @@
         </div>
 
         <div class="p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Controles de personalización -->
           <div class="lg:col-span-7 bg-cream rounded-2xl p-4 sm:p-6 border border-sand space-y-5">
             <div>
               <label for="calcProduct" class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-1.5">1. Producto base</label>
@@ -369,7 +367,7 @@
     </div>
   </div>
 
-  <!-- MODAL DE TICKET GENERADO EN IMAGEN + ENVÍO A WHATSAPP -->
+  <!-- MODAL DE TICKET GENERADO EN IMAGEN + DETECCIÓN AUTOMÁTICA DE IPHONE -->
   <div id="ticketModal" class="fixed inset-0 z-50 hidden bg-cocoa/80 backdrop-blur-xs overflow-y-auto flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-7 border border-sand shadow-2xl space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-sand pb-3">
@@ -380,19 +378,42 @@
         <button id="btnCloseTicketModal" class="text-mocha hover:text-cocoa text-2xl leading-none p-1">&times;</button>
       </div>
 
-      <div class="bg-cream border border-sand rounded-2xl p-3.5 flex items-start gap-3 text-xs text-mocha">
+      <!-- Aviso estándar (Android / PC) -->
+      <div id="standardDownloadNotice" class="bg-cream border border-sand rounded-2xl p-3.5 flex items-start gap-3 text-xs text-mocha">
         <span class="w-6 h-6 rounded-full bg-caramel text-white font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
         <div>
           <p class="font-bold text-cocoa">¡Ticket generado y descargado!</p>
-          <p class="mt-0.5">Presiona el botón verde para abrir WhatsApp y <strong>adjunta esta imagen de ticket</strong> en el chat.</p>
+          <p class="mt-0.5">Presiona el botón verde para abrir WhatsApp y <strong>adjunta esta imagen de ticket</strong> desde tu galería o descargas.</p>
         </div>
       </div>
 
-      <div class="bg-sand/40 p-3 rounded-2xl border border-sand flex justify-center max-h-[300px] sm:max-h-[340px] overflow-y-auto">
-        <img id="ticketPreviewImg" src="" alt="Ticket de Pedido Exquisita Repostería Casera" class="w-full max-w-[280px] h-auto rounded-xl shadow-md border border-sand" />
+      <!-- Aviso especial automático si detecta iPhone / iPad -->
+      <div id="iphoneDownloadNotice" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex items-start gap-3 text-xs text-cocoa">
+        <span class="w-6 h-6 rounded-full bg-cocoa text-caramel font-bold flex items-center justify-center shrink-0 mt-0.5">iOS</span>
+        <div class="space-y-1">
+          <p class="font-bold text-cocoa">¿Usas iPhone? Tu ticket está en la app <span class="underline">Archivos</span></p>
+          <p class="text-mocha leading-relaxed">
+            En iPhone las descargas <strong>no aparecen en Fotos</strong>, sino en la carpeta azul <strong>Archivos → Descargas</strong>.
+          </p>
+          <p class="text-mocha leading-relaxed">
+            También puedes tocar <strong>"Guardar en Fotos / Compartir"</strong> abajo para enviarlo directo a WhatsApp sin buscarlo.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-sand/40 p-3 rounded-2xl border border-sand flex justify-center max-h-[280px] sm:max-h-[320px] overflow-y-auto">
+        <img id="ticketPreviewImg" src="" alt="Ticket de Pedido Exquisita Repostería Casera" class="w-full max-w-[270px] h-auto rounded-xl shadow-md border border-sand" />
       </div>
 
       <div class="space-y-2.5">
+        <!-- Botón nativo de compartir/guardar para iPhone y móviles -->
+        <button id="btnShareTicketNative" class="hidden w-full bg-cocoa hover:bg-mocha text-white font-bold py-3.5 px-5 rounded-2xl transition shadow-md flex items-center justify-center gap-2 text-sm cursor-pointer">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+          </svg>
+          <span>Guardar en Fotos / Compartir Ticket</span>
+        </button>
+
         <button id="btnGoWhatsAppWithTicket" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-cocoa font-bold py-4 px-5 rounded-2xl transition shadow-lg flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer">
           <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
           <span>Abrir WhatsApp y Subir mi Ticket</span>
@@ -423,7 +444,7 @@
     </div>
   </div>
 
-  <!-- PANEL DE ADMINISTRADOR COMPLETO (SINCRONIZADO CON SUPABASE) -->
+  <!-- PANEL DE ADMINISTRADOR COMPLETO -->
   <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-cocoa/70 backdrop-blur-xs overflow-y-auto">
     <div class="min-h-screen px-3 sm:px-6 py-4 sm:py-6 flex justify-center">
       <div class="bg-white rounded-3xl max-w-5xl w-full border border-sand shadow-2xl overflow-hidden flex flex-col">
@@ -580,7 +601,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- LÓGICA DE SINCRONIZACIÓN EN VIVO CON SUPABASE + MODAL INSTANTÁNEO     -->
+  <!-- LÓGICA DE SINCRONIZACIÓN EN VIVO CON SUPABASE + DETECCIÓN IPHONE      -->
   <!-- ===================================================================== -->
   <script>
     const SUPABASE_URL = 'https://kqgtyzsxwrkomdtuktkk.supabase.co';
@@ -713,6 +734,12 @@
     let selectedSizeId = appData.sizes[0].id;
     let lastGeneratedTicketDataUrl = '';
     let lastGeneratedFolio = '';
+
+    // Detección automática de iPhone / iPad / iPod
+    function isAppleMobileDevice() {
+      return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
 
     function loadInitialLocalCache() {
       try {
@@ -873,7 +900,6 @@
       `).join('');
     }
 
-    // Abre el personalizador instantáneamente sin mover ni barrer el scroll del fondo
     function openCustomizerModal(productId) {
       populateCalculatorOptions();
       if (productId) {
@@ -1029,7 +1055,7 @@
     }
 
     // =========================================================================
-    // GENERADOR DE TICKET EN IMAGEN PNG
+    // GENERADOR DE TICKET EN IMAGEN PNG + DETECCIÓN AUTOMÁTICA DE IPHONE
     // =========================================================================
     function wrapCanvasText(ctx, text, maxWidth) {
       const words = text.split(' ');
@@ -1220,6 +1246,19 @@
       lastGeneratedTicketDataUrl = canvas.toDataURL('image/png');
       document.getElementById('ticketPreviewImg').src = lastGeneratedTicketDataUrl;
 
+      // Mostrar aviso específico si es iPhone / iPad
+      const onAppleMobile = isAppleMobileDevice();
+      document.getElementById('iphoneDownloadNotice').classList.toggle('hidden', !onAppleMobile);
+      document.getElementById('standardDownloadNotice').classList.toggle('hidden', onAppleMobile);
+
+      // Mostrar botón nativo de Compartir / Guardar en Fotos si el navegador lo soporta
+      const shareBtn = document.getElementById('btnShareTicketNative');
+      if (navigator.share) {
+        shareBtn.classList.remove('hidden');
+      } else {
+        shareBtn.classList.add('hidden');
+      }
+
       triggerTicketDownload();
       document.getElementById('ticketModal').classList.remove('hidden');
     }
@@ -1233,6 +1272,30 @@
       link.click();
       document.body.removeChild(link);
     }
+
+    // Compartir o guardar en Fotos directamente desde menú nativo de iPhone / Android
+    document.getElementById('btnShareTicketNative').addEventListener('click', async () => {
+      if (!lastGeneratedTicketDataUrl) return;
+      try {
+        const res = await fetch(lastGeneratedTicketDataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], `Ticket-${lastGeneratedFolio || 'Pedido'}.png`, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `Ticket ${lastGeneratedFolio}`,
+            text: `Ticket de pedido Exquisita Repostería Casera (${lastGeneratedFolio})`
+          });
+        } else {
+          triggerTicketDownload();
+        }
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          triggerTicketDownload();
+        }
+      }
+    });
 
     document.getElementById('btnGenerateTicket').addEventListener('click', drawAndDownloadTicket);
     document.getElementById('btnDownloadTicketAgain').addEventListener('click', triggerTicketDownload);
