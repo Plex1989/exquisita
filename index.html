@@ -183,7 +183,7 @@
         <div class="bg-cream p-6 rounded-3xl border border-sand shadow-sm">
           <div class="w-10 h-10 rounded-full bg-cocoa text-caramel font-display font-bold text-xl flex items-center justify-center mb-4">1</div>
           <h3 class="font-display text-2xl font-bold text-cocoa mb-2">Arma tu pastel o postre</h3>
-          <p class="text-sm text-mocha leading-relaxed">Toca tu favorito en el catálogo, selecciona tamaño, pan, relleno y fecha deseada.</p>
+          <p class="text-sm text-mocha leading-relaxed">Toca tu favorito en el catálogo, selecciona tamaño, pan, relleno y decoración (incluyendo oblea o fondant).</p>
         </div>
         <div class="bg-cream p-6 rounded-3xl border border-sand shadow-sm">
           <div class="w-10 h-10 rounded-full bg-cocoa text-caramel font-display font-bold text-xl flex items-center justify-center mb-4">2</div>
@@ -300,8 +300,16 @@
               </div>
 
               <div>
-                <label for="calcDecor" class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-1.5">5. Estilo de Decoración</label>
+                <label for="calcDecor" class="block text-xs uppercase tracking-wider font-bold text-carameldark mb-1.5">5. Estilo de Decoración / Impresión</label>
                 <select id="calcDecor" class="w-full rounded-xl border border-sand bg-white px-3.5 py-3.5 text-cocoa font-medium focus:outline-none focus:border-caramel"></select>
+
+                <!-- Aviso automático si selecciona Oblea, Fondant o Impresión -->
+                <div id="ediblePrintNotice" class="hidden mt-2.5 bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-cocoa flex items-start gap-2.5">
+                  <span class="text-base leading-none mt-0.5">📸</span>
+                  <p class="leading-relaxed">
+                    <strong>Impresión comestible seleccionada:</strong> Recuerda tener lista la fotografía o imagen que deseas en tu pastel para adjuntarla en nuestro chat de WhatsApp.
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -352,18 +360,15 @@
               </div>
             </div>
 
-            <!-- Aviso claro de anticipo del 50% -->
             <div class="bg-white/10 border border-white/15 rounded-xl p-3 text-xs text-white/90 leading-relaxed">
               <strong>Importante:</strong> Todo pedido requiere un <strong>50% de anticipo</strong> una vez que confirmemos disponibilidad para tu fecha por WhatsApp.
             </div>
 
-            <!-- Botón Principal: Manda directo el texto completo por WhatsApp -->
             <button type="button" id="btnSendTextWhatsApp" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-cocoa font-bold py-4 px-5 rounded-2xl transition shadow-lg flex items-center justify-center gap-2.5 text-base cursor-pointer">
               <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
               <span>Enviar Pedido por WhatsApp</span>
             </button>
 
-            <!-- Botón Secundario Opcional: Ver / Descargar Ticket en Imagen -->
             <button type="button" id="btnOpenOptionalTicket" class="w-full bg-white/10 hover:bg-white/20 text-white font-semibold py-3 px-4 rounded-xl transition text-xs flex items-center justify-center gap-2 cursor-pointer">
               <svg class="w-4 h-4 text-caramel shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -409,7 +414,7 @@
     </div>
   </div>
 
-  <!-- MODAL DE ACCESO ADMINISTRADOR (SIN PISTAS DEL PIN) -->
+  <!-- MODAL DE ACCESO ADMINISTRADOR -->
   <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-cocoa/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 border border-sand shadow-2xl space-y-5">
       <div class="flex items-center justify-between">
@@ -429,7 +434,7 @@
   <!-- PANEL DE ADMINISTRADOR COMPLETO -->
   <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-cocoa/70 backdrop-blur-xs overflow-y-auto">
     <div class="min-h-screen px-3 sm:px-6 py-4 sm:py-6 flex justify-center">
-      <div class="bg-white rounded-3xl max-w-5xl w-full border border-sand shadow-2xl overflow-hidden flex flex-col">
+      <div class="bg-white rounded-3xl max-w-6xl w-full border border-sand shadow-2xl overflow-hidden flex flex-col">
         <div class="bg-cocoa text-white px-5 sm:px-6 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
@@ -446,7 +451,7 @@
 
         <div class="bg-cream border-b border-sand px-4 sm:px-6 flex gap-4 sm:gap-6 text-xs sm:text-sm font-semibold overflow-x-auto">
           <button data-tab="tabProducts" class="admin-tab py-3.5 border-b-2 border-cocoa text-cocoa whitespace-nowrap">1. Pasteles y Fotos (Precios Base)</button>
-          <button data-tab="tabModifiers" class="admin-tab py-3.5 border-b-2 border-transparent text-mocha hover:text-cocoa whitespace-nowrap">2. Rellenos, Pan y Tamaños</button>
+          <button data-tab="tabModifiers" class="admin-tab py-3.5 border-b-2 border-transparent text-mocha hover:text-cocoa whitespace-nowrap">2. Rellenos, Pan, Tamaños y Decoración</button>
           <button data-tab="tabSecurity" class="admin-tab py-3.5 border-b-2 border-transparent text-mocha hover:text-cocoa whitespace-nowrap">3. Seguridad (Cambiar PIN)</button>
         </div>
 
@@ -498,7 +503,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
               <label class="inline-flex items-center gap-2 text-xs font-semibold text-cocoa cursor-pointer">
                 <input type="checkbox" id="prodCustomizable" checked class="rounded text-cocoa focus:ring-caramel" />
-                <span>Permitir elegir tamaño, pan y relleno en el cotizador</span>
+                <span>Permitir elegir tamaño, pan, relleno y decoración en el cotizador</span>
               </label>
               <button type="submit" id="btnSaveProduct" class="bg-cocoa text-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-mocha transition shadow-sm">
                 Guardar y Publicar en Vivo
@@ -512,16 +517,17 @@
           </div>
         </div>
 
-        <!-- TAB 2: RELLENOS, PAN Y TAMAÑOS -->
-        <div id="tabModifiers" class="p-4 sm:p-6 hidden space-y-8">
+        <!-- TAB 2: RELLENOS, PAN, TAMAÑOS Y DECORACIÓN / IMPRESIÓN -->
+        <div id="tabModifiers" class="p-4 sm:p-6 hidden space-y-6">
           <p class="text-sm text-mocha bg-cream p-4 rounded-2xl border border-sand">
-            Los cambios en rellenos, panes y tamaños se guardan en la nube al instante y actualizan el precio en todos los celulares.
+            Edita los precios extra de rellenos, tipos de pan, tamaños y estilos de decoración/impresión (Oblea comestible o Fondant). Todo se actualiza en vivo en todos los celulares.
           </p>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Rellenos -->
             <div class="bg-cream p-5 rounded-2xl border border-sand space-y-4">
               <h4 class="font-display text-xl font-bold text-cocoa">Rellenos (+$ MXN)</h4>
-              <div id="adminFillingsList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+              <div id="adminFillingsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
               <div class="pt-2 border-t border-sand flex gap-2">
                 <input type="text" id="newFillingName" placeholder="Nuevo relleno..." class="w-full rounded-xl border border-sand bg-white px-3 py-2 text-xs" />
                 <input type="number" min="0" step="any" id="newFillingPrice" placeholder="$" class="w-20 rounded-xl border border-sand bg-white px-2.5 py-2 text-xs font-bold" />
@@ -529,9 +535,24 @@
               </div>
             </div>
 
+            <!-- Decoración e Impresión Comestible (Oblea / Fondant) -->
+            <div class="bg-cream p-5 rounded-2xl border border-sand space-y-4">
+              <div>
+                <h4 class="font-display text-xl font-bold text-cocoa">Decoración / Impresión Comestible (+$ MXN)</h4>
+                <p class="text-[11px] text-mocha mt-0.5">Si incluye "oblea", "fondant" o "impresión", pedirá foto en WhatsApp.</p>
+              </div>
+              <div id="adminDecorsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+              <div class="pt-2 border-t border-sand flex gap-2">
+                <input type="text" id="newDecorLabel" placeholder="Ej. Impresión en Oblea..." class="w-full rounded-xl border border-sand bg-white px-3 py-2 text-xs" />
+                <input type="number" min="0" step="any" id="newDecorPrice" placeholder="$" class="w-20 rounded-xl border border-sand bg-white px-2.5 py-2 text-xs font-bold" />
+                <button type="button" id="btnAddDecor" class="bg-cocoa text-white text-xs font-bold px-3 rounded-xl hover:bg-mocha">+</button>
+              </div>
+            </div>
+
+            <!-- Tipos de Pan -->
             <div class="bg-cream p-5 rounded-2xl border border-sand space-y-4">
               <h4 class="font-display text-xl font-bold text-cocoa">Tipos de Pan (+$ MXN)</h4>
-              <div id="adminBreadsList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+              <div id="adminBreadsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
               <div class="pt-2 border-t border-sand flex gap-2">
                 <input type="text" id="newBreadName" placeholder="Nuevo pan..." class="w-full rounded-xl border border-sand bg-white px-3 py-2 text-xs" />
                 <input type="number" min="0" step="any" id="newBreadPrice" placeholder="$" class="w-20 rounded-xl border border-sand bg-white px-2.5 py-2 text-xs font-bold" />
@@ -539,6 +560,7 @@
               </div>
             </div>
 
+            <!-- Tamaños -->
             <div class="bg-cream p-5 rounded-2xl border border-sand space-y-4">
               <h4 class="font-display text-xl font-bold text-cocoa">Tamaños / Porciones (+$ MXN)</h4>
               <div id="adminSizesList" class="space-y-2.5"></div>
@@ -583,7 +605,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- LÓGICA DE SINCRONIZACIÓN EN VIVO CON SUPABASE + WHATSAPP TEXTO LIMPIO -->
+  <!-- LÓGICA DE SINCRONIZACIÓN EN VIVO CON SUPABASE + DETECCIÓN IMPRESIÓN   -->
   <!-- ===================================================================== -->
   <script>
     const SUPABASE_URL = 'https://kqgtyzsxwrkomdtuktkk.supabase.co';
@@ -593,7 +615,15 @@
     const STORE_ROW_ID = 'catalogo_principal';
     const WHATSAPP_NUMBER = '5212286032120';
     const DEFAULT_INITIAL_PIN = '1234';
-    const LOCAL_CACHE_KEY = 'exquisita_reposteria_cache_v2';
+    const LOCAL_CACHE_KEY = 'exquisita_reposteria_cache_v3';
+
+    const DEFAULT_DECORS = [
+      { id: 'd1', label: 'Betún clásico artesanal', extra: 0 },
+      { id: 'd2', label: 'Con fruta fresca encima (fresas/durazno)', extra: 45 },
+      { id: 'd3', label: 'Diseño temático personalizado (Stitch, Minions, etc.)', extra: 90 },
+      { id: 'd4', label: 'Impresión comestible en Oblea (con tu foto/imagen)', extra: 110 },
+      { id: 'd5', label: 'Impresión comestible en Fondant / Hoja de azúcar (con tu foto)', extra: 160 }
+    ];
 
     const DEFAULT_DATA = {
       adminPin: DEFAULT_INITIAL_PIN,
@@ -704,11 +734,7 @@
         { id: 'f9', name: 'Milky Way', extra: 75 },
         { id: 'f10', name: 'Nuez de Macadamia Premium', extra: 110 }
       ],
-      decors: [
-        { id: 'd1', label: 'Betún clásico artesanal', extra: 0 },
-        { id: 'd2', label: 'Con fruta fresca encima (fresas/durazno)', extra: 45 },
-        { id: 'd3', label: 'Diseño temático personalizado (Stitch, Minions, etc.)', extra: 90 }
-      ]
+      decors: JSON.parse(JSON.stringify(DEFAULT_DECORS))
     };
 
     let appData = loadInitialLocalCache();
@@ -717,12 +743,33 @@
     let lastGeneratedTicketDataUrl = '';
     let lastGeneratedFolio = '';
 
+    function ensureDefaultDecors(obj) {
+      if (!obj.decors || !Array.isArray(obj.decors) || obj.decors.length === 0) {
+        obj.decors = JSON.parse(JSON.stringify(DEFAULT_DECORS));
+        return true;
+      }
+      // Si aún no tiene las opciones de oblea/fondant, las agregamos sin borrar las que ya tenga
+      const hasOblea = obj.decors.some(d => /oblea/i.test(d.label));
+      const hasFondant = obj.decors.some(d => /fondant/i.test(d.label));
+      let updated = false;
+      if (!hasOblea) {
+        obj.decors.push({ id: 'd_oblea', label: 'Impresión comestible en Oblea (con tu foto/imagen)', extra: 110 });
+        updated = true;
+      }
+      if (!hasFondant) {
+        obj.decors.push({ id: 'd_fondant', label: 'Impresión comestible en Fondant / Hoja de azúcar (con tu foto)', extra: 160 });
+        updated = true;
+      }
+      return updated;
+    }
+
     function loadInitialLocalCache() {
       try {
         const cached = localStorage.getItem(LOCAL_CACHE_KEY);
         if (cached) {
           const parsed = JSON.parse(cached);
           if (!parsed.adminPin) parsed.adminPin = DEFAULT_INITIAL_PIN;
+          ensureDefaultDecors(parsed);
           return parsed;
         }
       } catch (e) {}
@@ -793,8 +840,12 @@
         if (data && data.data) {
           appData = data.data;
           if (!appData.adminPin) appData.adminPin = DEFAULT_INITIAL_PIN;
+          const migrated = ensureDefaultDecors(appData);
           updateLocalCache(appData);
           refreshAllViews();
+          if (migrated) {
+            await saveAppDataToCloud();
+          }
         } else {
           await saveAppDataToCloud();
         }
@@ -813,6 +864,7 @@
               if (payload.new && payload.new.data) {
                 appData = payload.new.data;
                 if (!appData.adminPin) appData.adminPin = DEFAULT_INITIAL_PIN;
+                ensureDefaultDecors(appData);
                 updateLocalCache(appData);
                 refreshAllViews();
               }
@@ -941,7 +993,7 @@
       const decorSelect = document.getElementById('calcDecor');
       const prevDecor = decorSelect.value;
       decorSelect.innerHTML = appData.decors.map(d =>
-        `<option value="${d.id}">${d.label} ${d.extra > 0 ? '(+' + formatMXN(d.extra) + ')' : ''}</option>`
+        `<option value="${d.id}">${d.label} ${d.extra > 0 ? '(+' + formatMXN(d.extra) + ')' : '(Incluido)'}</option>`
       ).join('');
       if (prevDecor && appData.decors.some(d => d.id === prevDecor)) decorSelect.value = prevDecor;
 
@@ -966,6 +1018,12 @@
       updateLiveQuote();
     }
 
+    // Detecta si la decoración seleccionada requiere fotografía impresa (Oblea, Fondant o Impresión)
+    function requiresEdibleImageUpload(decorObj) {
+      if (!decorObj || !decorObj.label) return false;
+      return /(oblea|fondant|impresi[oó]n|fotograf[ií]a|foto)/i.test(decorObj.label);
+    }
+
     function getQuoteSummaryData() {
       const prodId = document.getElementById('calcProduct').value;
       const product = appData.products.find(p => p.id === prodId) || appData.products[0];
@@ -977,6 +1035,7 @@
       ];
 
       let size = null, bread = null, filling = null, decor = null;
+      let needsImageAttachment = false;
 
       if (product.customizable) {
         size = appData.sizes.find(s => s.id === selectedSizeId) || appData.sizes[0];
@@ -996,19 +1055,25 @@
           unitPrice += Number(filling.extra);
           lines.push({ label: `Relleno: ${filling.name}`, amount: filling.extra });
         }
-        if (decor && decor.extra > 0) {
+        if (decor) {
           unitPrice += Number(decor.extra);
-          lines.push({ label: `Decoración: ${decor.label}`, amount: decor.extra });
+          if (decor.extra > 0) {
+            lines.push({ label: `Decoración: ${decor.label}`, amount: decor.extra });
+          }
+          needsImageAttachment = requiresEdibleImageUpload(decor);
         }
       }
 
       const total = unitPrice * qty;
       const deposit50 = total * 0.5;
-      return { product, qty, lines, unitPrice, total, deposit50, size, bread, filling, decor };
+      return { product, qty, lines, unitPrice, total, deposit50, size, bread, filling, decor, needsImageAttachment };
     }
 
     function updateLiveQuote() {
-      const { qty, lines, total, deposit50 } = getQuoteSummaryData();
+      const { qty, lines, total, deposit50, needsImageAttachment } = getQuoteSummaryData();
+
+      // Mostrar u ocultar aviso de imagen comestible en el formulario
+      document.getElementById('ediblePrintNotice').classList.toggle('hidden', !needsImageAttachment);
 
       const breakdownEl = document.getElementById('priceBreakdown');
       breakdownEl.innerHTML = lines.map(item => `
@@ -1034,7 +1099,7 @@
     }
 
     // =========================================================================
-    // ENVÍO DIRECTO POR WHATSAPP CON TEXTO LIMPIO + NOTA DE ANTICIPO 50%
+    // ENVÍO DIRECTO POR WHATSAPP CON DETECCIÓN DE OBLEA / FONDANT Y 50%
     // =========================================================================
     function sendOrderTextViaWhatsApp() {
       const data = getQuoteSummaryData();
@@ -1061,8 +1126,13 @@
       msg += `Total estimado: ${formatMXN(data.total)} MXN\n`;
       msg += `Anticipo requerido (50%): ${formatMXN(data.deposit50)} MXN\n`;
       msg += `--------------------\n`;
-      msg += `Nota: Entiendo que para apartar cualquier pedido se requiere depositar el 50% de anticipo una vez confirmada la disponibilidad de fecha.\n\n`;
-      msg += `¿Me confirman si tienen disponibilidad para esa fecha y los datos para el depósito del 50%?`;
+      msg += `Nota: Entiendo que para apartar cualquier pedido se requiere depositar el 50% de anticipo una vez confirmada la disponibilidad de fecha.\n`;
+
+      if (data.needsImageAttachment && data.decor) {
+        msg += `\nIMPORTANTE (IMPRESIÓN COMESTIBLE): Como elegí "${data.decor.label}", en este momento adjunto la fotografía o imagen que quiero que lleve el pastel.\n`;
+      }
+
+      msg += `\n¿Me confirman si tienen disponibilidad para esa fecha y los datos para el depósito del 50%?`;
 
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
       window.open(url, '_blank');
@@ -1103,7 +1173,7 @@
 
       const canvas = document.createElement('canvas');
       const W = 760;
-      const extraLinesCount = (clientName ? 1 : 0) + (dateVal ? 1 : 0) + (notes ? 2 : 0);
+      const extraLinesCount = (clientName ? 1 : 0) + (dateVal ? 1 : 0) + (notes ? 2 : 0) + (data.needsImageAttachment ? 1 : 0);
       const H = 740 + (data.lines.length * 46) + (extraLinesCount * 36);
       canvas.width = W;
       canvas.height = H;
@@ -1266,6 +1336,13 @@
       ctx.font = '12px sans-serif';
       ctx.fillText('Todo pedido requiere 50% de anticipo previa confirmación de fecha.', W / 2, y);
 
+      if (data.needsImageAttachment) {
+        y += 22;
+        ctx.fillStyle = '#A97142';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('* Adjuntar en WhatsApp la fotografía para impresión comestible.', W / 2, y);
+      }
+
       lastGeneratedTicketDataUrl = canvas.toDataURL('image/png');
       document.getElementById('ticketPreviewImg').src = lastGeneratedTicketDataUrl;
       document.getElementById('ticketModal').classList.remove('hidden');
@@ -1288,7 +1365,7 @@
     });
 
     // =========================================================================
-    // MODO ADMINISTRADOR Y CAMBIO DE PIN EN LA NUBE
+    // MODO ADMINISTRADOR (INCLUYE EDICIÓN DE DECORACIONES / IMPRESIÓN)
     // =========================================================================
     const loginModal = document.getElementById('adminLoginModal');
     const adminModal = document.getElementById('adminPanelModal');
@@ -1527,8 +1604,8 @@
     function renderAdminModifiers() {
       document.getElementById('adminFillingsList').innerHTML = appData.fillings.map((f, idx) => `
         <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-sand">
-          <span class="text-xs font-medium text-cocoa truncate flex-1">${f.name}</span>
-          <div class="flex items-center gap-1">
+          <input type="text" value="${f.name}" onchange="updateModifierLabel('fillings', ${idx}, 'name', this.value)" class="text-xs font-medium text-cocoa bg-transparent border-b border-transparent focus:border-caramel focus:outline-none flex-1 min-w-0" />
+          <div class="flex items-center gap-1 shrink-0">
             <span class="text-xs text-mocha">+$</span>
             <input type="number" min="0" step="any" value="${f.extra}" onchange="updateModifierPrice('fillings', ${idx}, this.value)" class="w-16 rounded-lg border border-sand bg-cream px-2 py-1 text-xs font-bold text-right text-cocoa" />
             <button type="button" onclick="removeModifier('fillings', ${idx})" class="text-red-500 hover:text-red-700 px-1 text-sm font-bold">&times;</button>
@@ -1536,10 +1613,21 @@
         </div>
       `).join('');
 
+      document.getElementById('adminDecorsList').innerHTML = appData.decors.map((d, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-sand">
+          <input type="text" value="${d.label}" onchange="updateModifierLabel('decors', ${idx}, 'label', this.value)" class="text-xs font-medium text-cocoa bg-transparent border-b border-transparent focus:border-caramel focus:outline-none flex-1 min-w-0" />
+          <div class="flex items-center gap-1 shrink-0">
+            <span class="text-xs text-mocha">+$</span>
+            <input type="number" min="0" step="any" value="${d.extra}" onchange="updateModifierPrice('decors', ${idx}, this.value)" class="w-16 rounded-lg border border-sand bg-cream px-2 py-1 text-xs font-bold text-right text-cocoa" />
+            <button type="button" onclick="removeModifier('decors', ${idx})" class="text-red-500 hover:text-red-700 px-1 text-sm font-bold">&times;</button>
+          </div>
+        </div>
+      `).join('');
+
       document.getElementById('adminBreadsList').innerHTML = appData.breads.map((b, idx) => `
         <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-sand">
-          <span class="text-xs font-medium text-cocoa truncate flex-1">${b.name}</span>
-          <div class="flex items-center gap-1">
+          <input type="text" value="${b.name}" onchange="updateModifierLabel('breads', ${idx}, 'name', this.value)" class="text-xs font-medium text-cocoa bg-transparent border-b border-transparent focus:border-caramel focus:outline-none flex-1 min-w-0" />
+          <div class="flex items-center gap-1 shrink-0">
             <span class="text-xs text-mocha">+$</span>
             <input type="number" min="0" step="any" value="${b.extra}" onchange="updateModifierPrice('breads', ${idx}, this.value)" class="w-16 rounded-lg border border-sand bg-cream px-2 py-1 text-xs font-bold text-right text-cocoa" />
             <button type="button" onclick="removeModifier('breads', ${idx})" class="text-red-500 hover:text-red-700 px-1 text-sm font-bold">&times;</button>
@@ -1549,13 +1637,21 @@
 
       document.getElementById('adminSizesList').innerHTML = appData.sizes.map((s, idx) => `
         <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-sand">
-          <span class="text-xs font-medium text-cocoa truncate flex-1">${s.label}</span>
-          <div class="flex items-center gap-1">
+          <input type="text" value="${s.label}" onchange="updateModifierLabel('sizes', ${idx}, 'label', this.value)" class="text-xs font-medium text-cocoa bg-transparent border-b border-transparent focus:border-caramel focus:outline-none flex-1 min-w-0" />
+          <div class="flex items-center gap-1 shrink-0">
             <span class="text-xs text-mocha">+$</span>
             <input type="number" min="0" step="any" value="${s.extra}" onchange="updateModifierPrice('sizes', ${idx}, this.value)" class="w-16 rounded-lg border border-sand bg-cream px-2 py-1 text-xs font-bold text-right text-cocoa" />
           </div>
         </div>
       `).join('');
+    }
+
+    async function updateModifierLabel(type, index, field, newText) {
+      const cleaned = newText.trim();
+      if (!cleaned) return;
+      appData[type][index][field] = cleaned;
+      await saveAppDataToCloud();
+      populateCalculatorOptions();
     }
 
     async function updateModifierPrice(type, index, newVal) {
@@ -1579,6 +1675,18 @@
       appData.fillings.push({ id: 'f_' + Date.now(), name, extra });
       document.getElementById('newFillingName').value = '';
       document.getElementById('newFillingPrice').value = '';
+      await saveAppDataToCloud();
+      renderAdminModifiers();
+      populateCalculatorOptions();
+    });
+
+    document.getElementById('btnAddDecor').addEventListener('click', async () => {
+      const label = document.getElementById('newDecorLabel').value.trim();
+      const extra = Math.max(0, parseFloat(document.getElementById('newDecorPrice').value) || 0);
+      if (!label) return;
+      appData.decors.push({ id: 'd_' + Date.now(), label, extra });
+      document.getElementById('newDecorLabel').value = '';
+      document.getElementById('newDecorPrice').value = '';
       await saveAppDataToCloud();
       renderAdminModifiers();
       populateCalculatorOptions();
